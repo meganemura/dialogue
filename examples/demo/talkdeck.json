@@ -1,0 +1,8 @@
+{
+  "title": "talkdeck demo",
+  "lang": "en",
+  "cast": {
+    "Mio": { "side": "right" },
+    "Ren": { "side": "left", "color": "#5856d6" }
+  }
+}

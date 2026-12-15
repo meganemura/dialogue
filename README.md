@@ -1,0 +1,96 @@
+# talkdeck
+
+talkdeck turns dialogue written in Markdown into chat-style pages.
+Read a page on the web as a thread of bubbles, or present the same page on stage as a vertical slide deck.
+
+- One article is one thread. A folder of articles is a series, listed like the conversations of a messages app.
+- The input is the Markdown that dialogue articles already use: `**Name**: words`.
+- Stamps, big emoji, and a big slide that puts one line in the middle of the screen.
+- Presenting reveals one step per key press. A new speaker types first, as in a chat.
+- Static HTML. A page reads in full without its script.
+
+## Write
+
+```markdown
+---
+title: "My series, part 1: what it is"
+---
+
+Narration before the first line sits in the middle, small.
+
+## 1. A scene
+
+**Mio**: What does a line look like?
+
+**Ren**: A bold name, a colon, then the words.
+One sentence per line reads well in a bubble.
+
+The next paragraph is still my turn, so it is my next bubble.
+
+**Mio**: :question:
+
+**Mio**: 😮
+
+::: big
+One idea,
+in the middle of the screen.
+:::
+```
+
+| You write | You get |
+| --- | --- |
+| `**Name**: text` | A line of dialogue. Blocks after it (paragraphs, lists, code, tables, quotes) are more bubbles of the same turn. |
+| Text before any line, or after a scene | Narration, centered and small. |
+| `## Heading` | A scene break. It ends the turn. |
+| `::: note` ... `:::` | Narration between turns. |
+| `::: big` ... `:::` | A big slide, one screen tall. `::: big accent`, `::: big quiet`, and `::: big dark` change its tone. |
+| `**Name**: :ok:` | A stamp, when `ok` is a built-in stamp or an image in the folder's `stamps/`. |
+| `**Name**: 😮` | One to three emoji alone are drawn big, with no bubble. |
+| ```` ```mermaid ```` | A diagram, drawn by Mermaid in the browser. |
+
+Built-in stamps: `ok`, `nod`, `question`, `wow`, `thanks`, `think`.
+Put `stamps/<name>.png` (or `.svg`, `.gif`, `.webp`) in the folder to add your own, or to replace a built-in one.
+
+## Cast
+
+The first speaker sits on the right, as "me" does in a chat app; everyone else sits on the left.
+To choose, put `talkdeck.json` in the folder:
+
+```json
+{
+  "title": "My series",
+  "lang": "en",
+  "cast": {
+    "Mio": { "side": "right" },
+    "Ren": { "side": "left", "color": "#5856d6", "avatar": "R" }
+  }
+}
+```
+
+`avatar` is a letter or an emoji, and `image` is a path to a picture.
+`episodes` lists the articles in order; without it, every `.md` file but `README.md` is an episode, in name order, and a file with no dialogue is left out.
+The opening paragraphs of `README.md` introduce the series on its list of threads.
+
+## Build and present
+
+talkdeck needs Node 22.18 or later.
+
+```sh
+node bin/talkdeck.js serve examples/demo         # http://localhost:4321/, rebuilt on every request
+node bin/talkdeck.js build examples/demo --out _site
+```
+
+On a page, press `p` (or open it with `?present`) to present.
+
+| Key | While presenting |
+| --- | --- |
+| → ↓ Space PageDown Enter, or a click | Next step |
+| ← ↑ PageUp Backspace | Previous step |
+| Home, End | First, last step |
+| f | Full screen |
+| p, Esc | Back to reading |
+
+The step number is kept in the URL, so a reload opens on the same step.
+A presentation clicker that sends PageDown and PageUp works.
+
+[日本語の README](README.ja.md)

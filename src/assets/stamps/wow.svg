@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="wow">
+<g stroke="#2b2b2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 22c34 0 56 22 56 54s-20 60-56 60-56-26-56-60 22-54 56-54z" fill="#ffd45c"/>
+<circle cx="60" cy="72" r="9" fill="#fff"/><circle cx="100" cy="72" r="9" fill="#fff"/><circle cx="61" cy="73" r="4" fill="#2b2b2b"/><circle cx="101" cy="73" r="4" fill="#2b2b2b"/>
+<ellipse cx="80" cy="104" rx="9" ry="12" fill="#2b2b2b"/>
+</g>
+<text x="134" y="54" font-family="Arial Rounded MT Bold,Helvetica,Arial,sans-serif" font-weight="900" font-size="54" text-anchor="middle" fill="#ff3b30" stroke="#2b2b2b" stroke-width="3">!</text>
+</svg>

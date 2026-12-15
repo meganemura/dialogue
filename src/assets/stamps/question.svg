@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="question">
+<g stroke="#2b2b2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 22c34 0 56 22 56 54s-20 60-56 60-56-26-56-60 22-54 56-54z" fill="#9fd8ff"/>
+<circle cx="60" cy="74" r="5" fill="#2b2b2b"/><circle cx="100" cy="74" r="5" fill="#2b2b2b"/>
+<path d="M70 102q10-6 20 0" fill="none"/>
+</g>
+<text x="132" y="52" font-family="Arial Rounded MT Bold,Helvetica,Arial,sans-serif" font-weight="900" font-size="52" text-anchor="middle" fill="#0a84ff" stroke="#2b2b2b" stroke-width="3">?</text>
+</svg>
