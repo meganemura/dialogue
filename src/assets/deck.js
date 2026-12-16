@@ -106,10 +106,18 @@ function finishPending() {
   follow(step);
 }
 
+// The newest line ends a third of the way up the screen, where the eye rests while presenting.
+// One scroll, aimed from the layout alone. A box's screen rect includes a running animation's
+// transform, and a block gliding to its new place would send the scroll to its old one; two smooth
+// scrolls in a row would also cut the first one short.
 function follow(step) {
-  const big = step.classList.contains('big');
-  step.scrollIntoView({ block: big ? 'center' : 'end', behavior: reduced ? 'auto' : 'smooth' });
-  if (!big) scrollBy({ top: innerHeight * 0.18, behavior: reduced ? 'auto' : 'smooth' });
+  let top = 0;
+  for (let node = step; node; node = node.offsetParent) top += node.offsetTop;
+  const height = step.offsetHeight;
+  const target = step.classList.contains('big')
+    ? top + height / 2 - innerHeight / 2
+    : top + height - innerHeight * 0.65;
+  scrollTo({ top: Math.max(0, target), behavior: reduced ? 'auto' : 'smooth' });
 }
 
 function present(on) {
