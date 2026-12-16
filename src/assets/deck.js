@@ -114,9 +114,10 @@ function follow(step) {
   let top = 0;
   for (let node = step; node; node = node.offsetParent) top += node.offsetTop;
   const height = step.offsetHeight;
+  // A step too tall for that keeps its top in view, just below the bar (72 px), and runs on below.
   const target = step.classList.contains('big')
     ? top + height / 2 - innerHeight / 2
-    : top + height - innerHeight * 0.65;
+    : Math.min(top + height - innerHeight * 0.65, top - 88);
   scrollTo({ top: Math.max(0, target), behavior: reduced ? 'auto' : 'smooth' });
 }
 
