@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { castOf, parseDeck } from '../src/deck.ts';
 
-const kinds = (source: string, stamps: string[] = []) =>
-  parseDeck(source, (s) => stamps.includes(s)).steps.map((s) => s.kind === 'bubble' ? `${s.speaker}:${s.block.kind}${s.first ? '' : '+'}` : 'speaker' in s ? `${s.speaker}:${s.kind}` : s.kind);
+const kinds = (source: string, stickers: string[] = []) =>
+  parseDeck(source, (s) => stickers.includes(s)).steps.map((s) => s.kind === 'bubble' ? `${s.speaker}:${s.block.kind}${s.first ? '' : '+'}` : 'speaker' in s ? `${s.speaker}:${s.kind}` : s.kind);
 
 test('a bold name and a colon open a line of dialogue, in ASCII or full-width', () => {
   assert.deepEqual(kinds('**Mio**: hi\n\n**Ren**：hello'), ['Mio:paragraph', 'Ren:paragraph']);
@@ -21,8 +21,8 @@ test('a scene ends the turn, so text after it is narration again', () => {
   assert.deepEqual(kinds('**Mio**: a\n\n## Two\n\nquiet'), ['Mio:paragraph', 'scene', 'narration']);
 });
 
-test('a known stamp alone on a line is a stamp; an unknown one stays text', () => {
-  assert.deepEqual(kinds('**Mio**: :ok:\n\n**Ren**: :nope:', ['ok']), ['Mio:stamp', 'Ren:paragraph']);
+test('a known sticker alone on a line is a sticker; an unknown one stays text', () => {
+  assert.deepEqual(kinds('**Mio**: :ok:\n\n**Ren**: :nope:', ['ok']), ['Mio:sticker', 'Ren:paragraph']);
 });
 
 test('one to three emoji alone are a big emoji', () => {
@@ -45,4 +45,17 @@ test('the first speaker without a side sits on the right, the rest on the left',
   assert.deepEqual([...cast.values()].map((a) => a.side), ['right', 'left', 'left']);
   const configured = castOf(['A', 'B'], { B: { side: 'right' } });
   assert.deepEqual([...configured.values()].map((a) => a.side), ['left', 'right']);
+});
+
+test('a plus and emoji is a reaction on the last line, and does not split the turn around it', () => {
+  const deck = parseDeck('**Ren**: one\n\n**Mio**: +👍\n\n**Ren**: two');
+  assert.deepEqual(deck.steps.map((s) => s.kind), ['bubble', 'reaction', 'bubble']);
+  const [, reaction, two] = deck.steps;
+  assert.ok(reaction.kind === 'reaction' && reaction.target === 0 && reaction.text === '👍');
+  assert.ok(two.kind === 'bubble' && !two.first);
+});
+
+test('a plus with text, or with nothing to react to, stays a line', () => {
+  assert.deepEqual(kinds('**Mio**: +1 agreed'), ['Mio:paragraph']);
+  assert.deepEqual(kinds('**Mio**: +👍'), ['Mio:paragraph']);
 });

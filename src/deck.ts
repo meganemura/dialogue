@@ -12,8 +12,10 @@ export type Step =
   | { kind: 'scene'; title: string }
   | { kind: 'narration'; blocks: Block[] }
   | { kind: 'bubble'; speaker: string; block: Block; first: boolean }
-  | { kind: 'stamp'; speaker: string; stamp: string; first: boolean }
+  | { kind: 'sticker'; speaker: string; sticker: string; first: boolean }
   | { kind: 'emoji'; speaker: string; text: string; first: boolean }
+  // A reaction is drawn on an earlier line (its target, an index into steps), as a chat app pins it to a bubble.
+  | { kind: 'reaction'; speaker: string; text: string; target: number }
   | { kind: 'big'; blocks: Block[]; tone: string };
 
 export type Deck = {
@@ -25,10 +27,11 @@ export type Deck = {
 
 // "**Name**:" or "**Name**:" opens a line of dialogue. Zenn-style articles write it this way.
 const SPEAKER = /^\*\*([^*\n]{1,40})\*\*\s*[:：]\s*/;
-const STAMP = /^:([a-z0-9][a-z0-9_-]*):$/;
+const STICKER = /^:([a-z0-9][a-z0-9_-]*):$/;
+const REACTION = /^\+\s*(\S.*)$/;
 const EMOJI_ONLY = /^(?:\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*\s*){1,3}$/u;
 
-export function parseDeck(source: string, isStamp: (name: string) => boolean = () => false): Deck {
+export function parseDeck(source: string, isSticker: (name: string) => boolean = () => false): Deck {
   const { meta, body } = splitFrontMatter(source);
   const blocks = parseBlocks(body);
   const steps: Step[] = [];
@@ -37,11 +40,18 @@ export function parseDeck(source: string, isStamp: (name: string) => boolean = (
   let speaker: string | null = null;
 
   const say = (who: string, block: Block) => {
-    const first = !(steps.at(-1) && 'speaker' in steps.at(-1)! && (steps.at(-1) as { speaker: string }).speaker === who);
+    const previous = steps.findLast((s) => s.kind !== 'reaction');
+    const first = !(previous && 'speaker' in previous && previous.speaker === who);
     if (!speakers.includes(who)) speakers.push(who);
     const text = block.kind === 'paragraph' ? block.text.trim() : null;
-    const stamp = text ? STAMP.exec(text)?.[1] : undefined;
-    if (stamp && isStamp(stamp)) steps.push({ kind: 'stamp', speaker: who, stamp, first });
+    const reaction = text ? REACTION.exec(text)?.[1] : undefined;
+    const target = steps.findLastIndex((s) => s.kind === 'bubble' || s.kind === 'sticker' || s.kind === 'emoji');
+    if (reaction && EMOJI_ONLY.test(reaction) && target >= 0) {
+      steps.push({ kind: 'reaction', speaker: who, text: reaction.trim(), target });
+      return;
+    }
+    const sticker = text ? STICKER.exec(text)?.[1] : undefined;
+    if (sticker && isSticker(sticker)) steps.push({ kind: 'sticker', speaker: who, sticker, first });
     else if (text && EMOJI_ONLY.test(text)) steps.push({ kind: 'emoji', speaker: who, text, first });
     else steps.push({ kind: 'bubble', speaker: who, block, first });
   };

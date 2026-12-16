@@ -27,11 +27,11 @@ test('a folder builds one page per article with dialogue, and a list of threads'
   const index = String(site.get('index.html'));
   assert.match(index, /<p>About it.<\/p>/);
   assert.match(index, /<small>Series 1<\/small><strong>First<\/strong><span class="preview">A: hi, see two<\/span>/);
-  assert.ok(site.has('assets/stamps/ok.svg') && site.has('assets/deck.js'));
+  assert.ok(site.has('assets/stickers/ok.svg') && site.has('assets/deck.js'));
 });
 
-test('a stamp of the series folder wins its name and is copied', () => {
+test('a sticker of the series folder wins its name and is copied', () => {
   const dir = series({ '01.md': '**A**: :ok:' });
   const site = build(join(dir, '01.md'));
-  assert.match(String(site.get('01.html')), /<img src="assets\/stamps\/ok.svg" alt=":ok:">/);
+  assert.match(String(site.get('01.html')), /<img src="assets\/stickers\/ok.svg" alt=":ok:">/);
 });

@@ -11,10 +11,10 @@ The input is the Markdown people already write for dialogue articles (`**Name**:
 ## Layout
 
 - `src/markdown.ts` parses the Markdown subset into blocks and renders them. It escapes every character of the source: no raw HTML passes through.
-- `src/deck.ts` reads one article into steps: scenes, narration, bubbles, stamps, big emoji, and big slides. It knows blocks, not HTML or files.
+- `src/deck.ts` reads one article into steps: scenes, narration, bubbles, stickers, reactions, big emoji, and big slides. It knows blocks, not HTML or files.
 - `src/render.ts` writes the HTML of a thread and of the list of threads.
 - `src/build.ts` reads a folder (or one file) and returns the site's files in memory. `src/cli.ts` writes them or serves them.
-- `src/assets/` is copied into every site: `deck.css`, `deck.js` (the browser script: reveal while reading, step by step while presenting), and the built-in stamps.
+- `src/assets/` is copied into every site: `deck.css`, `deck.js` (the browser script: reveal while reading, step by step while presenting), and the built-in stickers.
 - `examples/demo/` is an invented two-part series that shows every kind of step.
 
 ## Visibility
@@ -29,7 +29,7 @@ Do not reference private tools, private repositories, or internal working docume
 - No runtime or development dependency. Node 22.18 or later runs the sources by type stripping; use erasable TypeScript only, and import relative files with their `.ts` extension.
 - The one thing a page loads from outside is Mermaid, from a pinned jsDelivr URL, and only when the page has a diagram. A page must read fully without it.
 - A page must read fully without its script. The script only hides, shows, and scrolls what the HTML already holds.
-- The built-in stamps are original drawings. Never add a stamp copied from another app or character.
+- The built-in stickers are original drawings. Never add a sticker copied from another app or character.
 - Tests use `node:test` and check exact output. Comments say why: the constraint, or the alternative that was refused. Each module starts with its responsibility and its boundary.
 - A release, a publish, a license choice, or a change of the repository's visibility is the owner's to run.
 

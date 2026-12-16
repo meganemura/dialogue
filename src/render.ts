@@ -24,7 +24,7 @@ export type DeckPage = {
   cast: Map<string, Actor>;
   lang: string;
   assets: string;
-  stamps: Map<string, string>;
+  stickers: Map<string, string>;
   index?: PageLink;
   prev?: PageLink;
   next?: PageLink;
@@ -36,8 +36,16 @@ export function renderDeck(page: DeckPage): string {
   const words = wordsFor(lang);
   const others = [...cast.values()].filter((a) => a.side === 'left');
   const header = others.length ? others : [...cast.values()];
-  let n = 0;
-  const body = deck.steps.map((step, k) => renderStep(step, page, n++, endsTurn(step, deck.steps[k + 1]))).join('\n');
+  // Reactions render inside the line they react to; the browser orders steps by number, not by place.
+  const reactions = new Map<number, string[]>();
+  deck.steps.forEach((step, k) => {
+    if (step.kind !== 'reaction') return;
+    const actor = cast.get(step.speaker)!;
+    const badge = `<span class="step reaction" data-step="${k}" title="${escapeHtml(actor.name)}">${escapeHtml(step.text)}</span>`;
+    reactions.set(step.target, [...(reactions.get(step.target) ?? []), badge]);
+  });
+  const steps = deck.steps.filter((s) => s.kind !== 'reaction');
+  const body = deck.steps.map((step, k) => step.kind === 'reaction' ? '' : renderStep(step, page, k, endsTurn(step, steps[steps.indexOf(step) + 1]), reactions.get(k) ?? [])).filter(Boolean).join('\n');
   const neighbours = [
     page.prev ? `<a class="nav prev" href="${escapeHtml(page.prev.href)}"><small>${escapeHtml(words.prev)}</small>${escapeHtml(page.prev.title)}</a>` : '',
     page.next ? `<a class="nav next" href="${escapeHtml(page.next.href)}"><small>${escapeHtml(words.next)}</small>${escapeHtml(page.next.title)}</a>` : '',
@@ -76,10 +84,12 @@ function endsTurn(step: Step, next: Step | undefined): boolean {
   return !(next && 'speaker' in next && next.speaker === step.speaker);
 }
 
-function renderStep(step: Step, page: DeckPage, n: number, last: boolean): string {
+function renderStep(step: Step, page: DeckPage, n: number, last: boolean, reactions: string[]): string {
   const at = `class="step %" data-step="${n}"`;
   const rewrite = page.rewrite;
   switch (step.kind) {
+    case 'reaction':
+      return '';
     case 'scene':
       return `<h2 ${at.replace('%', 'scene')} id="${sceneId(step.title, n)}">${renderInline(step.title, rewrite)}</h2>`;
     case 'narration':
@@ -87,18 +97,18 @@ function renderStep(step: Step, page: DeckPage, n: number, last: boolean): strin
     case 'big':
       return `<section ${at.replace('%', `big${step.tone ? ` tone-${escapeHtml(step.tone)}` : ''}`)}><div>${renderBlocks(step.blocks, rewrite)}</div></section>`;
     case 'bubble':
-    case 'stamp':
+    case 'sticker':
     case 'emoji': {
       const actor = page.cast.get(step.speaker)!;
       const kind = step.kind === 'bubble' ? `bubble ${bubbleShape(step.block)}` : step.kind;
       const content = step.kind === 'bubble'
         ? renderBlock(step.block, rewrite)
-        : step.kind === 'stamp'
-          ? `<img src="${escapeHtml(page.stamps.get(step.stamp)!)}" alt=":${escapeHtml(step.stamp)}:">`
+        : step.kind === 'sticker'
+          ? `<img src="${escapeHtml(page.stickers.get(step.sticker)!)}" alt=":${escapeHtml(step.sticker)}:">`
           : `<span>${escapeHtml(step.text)}</span>`;
       const name = step.first ? `<span class="name">${escapeHtml(actor.name)}</span>` : '';
       const face = step.first ? avatar(actor) : '<span class="avatar spacer"></span>';
-      return `<div ${at.replace('%', `line ${actor.side}${step.first ? ' first' : ''}${last ? ' last' : ''}`)} data-actor="${actorKey(actor)}">${face}<div class="say">${name}<div class="${kind}">${content}</div></div></div>`;
+      return `<div ${at.replace('%', `line ${actor.side}${step.first ? ' first' : ''}${last ? ' last' : ''}`)} data-actor="${actorKey(actor)}">${face}<div class="say">${name}<div class="${kind}">${content}${reactions.length ? `<span class="reactions">${reactions.join('')}</span>` : ''}</div></div></div>`;
     }
   }
 }

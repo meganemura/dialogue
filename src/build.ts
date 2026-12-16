@@ -34,22 +34,22 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
   const config = readConfig(dir);
 
   for (const name of readdirSync(ASSETS)) {
-    if (name === 'stamps') continue;
+    if (name === 'stickers') continue;
     site.set(`assets/${name}`, readFileSync(join(ASSETS, name)));
   }
-  const stamps = new Map<string, string>();
-  for (const [folder, prefix] of [[join(ASSETS, 'stamps'), 'assets/stamps'], [join(dir, 'stamps'), 'stamps']] as const) {
+  const stickers = new Map<string, string>();
+  for (const [folder, prefix] of [[join(ASSETS, 'stickers'), 'assets/stickers'], [join(dir, 'stickers'), 'stickers']] as const) {
     if (!existsSync(folder)) continue;
     for (const name of readdirSync(folder).sort()) {
       if (!IMAGE.test(name)) continue;
       site.set(`${prefix}/${name}`, readFileSync(join(folder, name)));
-      stamps.set(basename(name, extname(name)), `${prefix}/${name}`);
+      stickers.set(basename(name, extname(name)), `${prefix}/${name}`);
     }
   }
 
   const files = single ? [basename(input)] : episodeFiles(dir, config);
   const decks = files.map((file) => {
-    const deck = parseDeck(readFileSync(join(dir, file), 'utf8'), (s) => stamps.has(s));
+    const deck = parseDeck(readFileSync(join(dir, file), 'utf8'), (s) => stickers.has(s));
     return { file, deck, cast: castOf(deck.speakers, config.cast) };
   }).filter((e) => single || e.deck.speakers.length > 0);
 
@@ -66,7 +66,7 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
       cast: entry.cast,
       lang,
       assets: 'assets',
-      stamps,
+      stickers,
       index: hasIndex ? { href: 'index.html', title: seriesTitle } : undefined,
       prev: hasIndex ? link(decks[k - 1]) : undefined,
       next: hasIndex ? link(decks[k + 1]) : undefined,
@@ -104,7 +104,7 @@ function imageFiles(dir: string, exclude?: string): string[] {
   const out: string[] = [];
   const walk = (sub: string) => {
     for (const name of readdirSync(join(dir, sub))) {
-      if (name.startsWith('.') || name === 'node_modules' || name === 'stamps') continue;
+      if (name.startsWith('.') || name === 'node_modules' || name === 'stickers') continue;
       const rel = join(sub, name);
       const full = join(dir, rel);
       if (exclude && relative(exclude, full) === '') continue;

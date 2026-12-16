@@ -5,7 +5,7 @@ Read a page on the web as a thread of bubbles, or present the same page on stage
 
 - One article is one thread. A folder of articles is a series, listed like the conversations of a messages app.
 - The input is the Markdown that dialogue articles already use: `**Name**: words`.
-- Stamps, big emoji, and a big slide that puts one line in the middle of the screen.
+- Stickers, reactions, big emoji, and a big slide that puts one line in the middle of the screen.
 - Presenting reveals one step per key press. A new speaker types first, as in a chat.
 - Static HTML. A page reads in full without its script.
 
@@ -44,12 +44,13 @@ in the middle of the screen.
 | `## Heading` | A scene break. It ends the turn. |
 | `::: note` ... `:::` | Narration between turns. |
 | `::: big` ... `:::` | A big slide, one screen tall. `::: big accent`, `::: big quiet`, and `::: big dark` change its tone. |
-| `**Name**: :ok:` | A stamp, when `ok` is a built-in stamp or an image in the folder's `stamps/`. |
+| `**Name**: :ok:` | A sticker, when `ok` is a built-in sticker or an image in the folder's `stickers/`. |
+| `**Name**: +👍` | A reaction pinned to the corner of the bubble before it, as a tapback. While presenting it pops in as its own step. |
 | `**Name**: 😮` | One to three emoji alone are drawn big, with no bubble. |
 | ```` ```mermaid ```` | A diagram, drawn by Mermaid in the browser. |
 
-Built-in stamps: `ok`, `nod`, `question`, `wow`, `thanks`, `think`.
-Put `stamps/<name>.png` (or `.svg`, `.gif`, `.webp`) in the folder to add your own, or to replace a built-in one.
+Built-in stickers: `ok`, `nod`, `question`, `wow`, `thanks`, `think`.
+Put `stickers/<name>.png` (or `.svg`, `.gif`, `.webp`) in the folder to add your own, or to replace a built-in one.
 
 ## Cast
 

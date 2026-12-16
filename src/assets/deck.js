@@ -3,7 +3,7 @@
 
 const body = document.body;
 const thread = document.querySelector('.thread');
-const steps = [...document.querySelectorAll('.step')];
+const steps = [...document.querySelectorAll('.step')].sort((a, b) => a.dataset.step - b.dataset.step);
 const button = document.querySelector('.bar .mode');
 const bar = document.querySelector('.progress span');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -181,7 +181,31 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .bubble th, .bubble td { padding: 4px 8px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); text-align: left; vertical-align: top; }
 .bubble th { font-weight: 600; }
 
-.stamp img { display: block; width: 132px; height: 132px; object-fit: contain; }
+/* Reactions sit on the top corner of the bubble they answer, as tapbacks do. */
+.bubble, .sticker, .emoji { position: relative; }
+.reactions { position: absolute; top: -14px; display: flex; gap: 2px; z-index: 1; }
+.left .reactions { right: -10px; }
+.right .reactions { left: -10px; }
+.line:has(.reactions) { margin-top: 18px; }
+.reaction {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 14px;
+  background: var(--left);
+  border: 2px solid var(--bg);
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.right .reaction { background: var(--left); }
+.present .reaction { min-width: 1.5em; height: 1.5em; font-size: 0.8em; border-radius: 0.75em; }
+.present .step.reaction.shown { animation: tap 0.3s cubic-bezier(0.3, 1.6, 0.6, 1); }
+@keyframes tap { from { transform: scale(0.2); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.sticker img { display: block; width: 132px; height: 132px; object-fit: contain; }
 .emoji span { display: block; font-size: 3em; line-height: 1.15; }
 
 /* A typing indicator, shown while a presenter reveals the next bubble. */
@@ -228,7 +252,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .present .thread { padding-top: 12vh; padding-bottom: 45vh; cursor: pointer; }
 .present .avatar { width: 1.8em; height: 1.8em; font-size: 0.8em; }
 .present .name { font-size: 0.6em; }
-.present .stamp img { width: 7em; height: 7em; }
+.present .sticker img { width: 7em; height: 7em; }
 @media screen { .present .step.hidden { display: none; } }
 .present .step.shown { animation: pop 0.22s ease-out; }
 .present .neighbours { display: none; }

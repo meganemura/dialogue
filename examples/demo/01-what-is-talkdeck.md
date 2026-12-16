@@ -14,9 +14,11 @@ One sentence per line reads well in a bubble.
 
 The next paragraph is still my turn, so it is my next bubble.
 
+**Mio**: +❤️
+
 **Mio**: :question:
 
-**Ren**: That was a stamp. Write `:question:` alone on the line.
+**Ren**: That was a sticker. Write `:question:` alone on the line.
 
 **Mio**: 😮
 
@@ -40,6 +42,8 @@ Order.where(status: "paid")
 | p | present or read |
 
 **Mio**: :ok:
+
+**Ren**: +👍
 
 ::: note
 A note sits in the middle, between turns.
