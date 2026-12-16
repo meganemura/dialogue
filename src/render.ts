@@ -24,6 +24,8 @@ export type DeckPage = {
   cast: Map<string, Actor>;
   lang: string;
   theme: string;
+  // "manual" keeps code, diagrams, and tables in the thread unless a `::: pin` wraps them.
+  pin?: string;
   assets: string;
   stickers: Map<string, string>;
   index?: PageLink;
@@ -63,7 +65,7 @@ ${deck.meta.description ? `<meta name="description" content="${escapeHtml(deck.m
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="${assets}/deck.js"></script>
 </head>
-<body class="deck${themeClass(page.deck.meta.theme ?? page.theme)}">
+<body class="deck${themeClass(page.deck.meta.theme ?? page.theme)}"${(page.deck.meta.pin ?? page.pin) === 'manual' ? ' data-pin="manual"' : ''}>
 <header class="bar">
 ${page.index ? `<a class="back" href="${escapeHtml(page.index.href)}" aria-label="${escapeHtml(words.back)}">‹ <span>${escapeHtml(words.back)}</span></a>` : '<span class="back"></span>'}
 <div class="who">${header.map((a) => avatar(a)).join('')}<h1>${escapeHtml(deck.title)}</h1></div>
@@ -86,7 +88,7 @@ function endsTurn(step: Step, next: Step | undefined): boolean {
 }
 
 function renderStep(step: Step, page: DeckPage, n: number, last: boolean, reactions: string[]): string {
-  const at = `class="step %" data-step="${n}"`;
+  const at = `class="step %" data-step="${n}"${step.pin ? ` data-pin="${step.pin}"` : ''}${step.unpin ? ' data-unpin' : ''}`;
   const rewrite = page.rewrite;
   switch (step.kind) {
     case 'reaction':

@@ -64,3 +64,15 @@ test('a summary container is its own step, with an optional title', () => {
   const step = parseDeck('::: summary In short\n- a\n:::').steps[0];
   assert.ok(step.kind === 'summary' && step.title === 'In short' && step.blocks[0].kind === 'list');
 });
+
+test('a pin marks everything it wraps as one group, and an unpin marks the next step', () => {
+  const deck = parseDeck('**Ren**: a\n\n::: pin\n```ts\nx\n```\n\n**Mio**: b\n:::\n\n**Mio**: c\n\n::: pin\n::: summary S\n- d\n:::\n:::\n\n::: unpin\n:::\n\n**Ren**: e');
+  assert.deepEqual(deck.steps.map((s) => [s.kind, s.pin ?? 0, s.unpin ?? false]), [
+    ['bubble', 0, false], ['bubble', 1, false], ['bubble', 1, false], ['bubble', 0, false], ['summary', 2, false], ['bubble', 0, true],
+  ]);
+});
+
+test('narration does not join narration across a pin', () => {
+  const deck = parseDeck('a\n\n::: pin\nb\n:::\n\nc');
+  assert.deepEqual(deck.steps.map((s) => [s.kind, s.pin ?? 0]), [['narration', 0], ['narration', 1], ['narration', 0]]);
+});

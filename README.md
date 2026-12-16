@@ -49,9 +49,21 @@ in the middle of the screen.
 | `**Name**: +👍` | A reaction pinned to the corner of the bubble before it, as a tapback. While presenting it pops in as its own step. |
 | `**Name**: 😮` | One to three emoji alone are drawn big, with no bubble. |
 | ```` ```mermaid ```` | A diagram, drawn by Mermaid in the browser. |
+| `::: pin` ... `:::` | Keeps what it wraps beside the talk on a wide screen: code, a table, a summary, an image, lines of dialogue, anything. |
+| `::: unpin` `:::` | Clears what is pinned. |
 
 Built-in stickers: `ok`, `nod`, `question`, `wow`, `thanks`, `think`.
 Put `stickers/<name>.png` (or `.svg`, `.gif`, `.webp`) in the folder to add your own, or to replace a built-in one.
+
+## Pin
+
+On a screen 1000 px wide or wider, a pinned group stays on the left while the talk goes on at the right, so nobody scrolls back to read it.
+Code, diagrams, and tables pin by themselves: lines of them in a row make one group.
+Wrap anything else in `::: pin` to pin it, or wrap several blocks to pin them together.
+The next group replaces the one on the left, and a scene or `::: unpin` clears it.
+In the thread, the pinned original shrinks to a glimpse.
+On a narrow screen, and without the script, everything stays in the thread.
+`"pin": "manual"` in `dialogue.json`, or `pin: manual` in an article's front matter, keeps code, diagrams, and tables from pinning by themselves.
 
 ## Cast
 

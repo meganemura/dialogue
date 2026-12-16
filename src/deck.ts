@@ -8,7 +8,11 @@ export type Side = 'left' | 'right';
 export type Actor = { name: string; side: Side; avatar: string; color?: string; image?: string };
 
 // One step of the deck: a presenter reveals the steps one at a time.
-export type Step =
+// Every step may sit in a pin group (`pin`, one number per `::: pin`): on a wide screen the group stays
+// beside the talk until the next group or scene. `unpin` marks the step a `::: unpin` came before.
+export type Step = StepBody & { pin?: number; unpin?: true };
+
+type StepBody =
   | { kind: 'scene'; title: string }
   | { kind: 'narration'; blocks: Block[] }
   | { kind: 'bubble'; speaker: string; block: Block; first: boolean }
@@ -39,6 +43,15 @@ export function parseDeck(source: string, isSticker: (name: string) => boolean =
   const speakers: string[] = [];
   let title = meta.title ?? '';
   let speaker: string | null = null;
+  let pins = 0;
+  let pinNow = 0;
+  let unpin = false;
+
+  const push = (step: Step) => {
+    if (pinNow && step.kind !== 'reaction') step.pin = pinNow;
+    if (unpin) { step.unpin = true; unpin = false; }
+    steps.push(step);
+  };
 
   const say = (who: string, block: Block) => {
     const previous = steps.findLast((s) => s.kind !== 'reaction');
@@ -48,51 +61,66 @@ export function parseDeck(source: string, isSticker: (name: string) => boolean =
     const reaction = text ? REACTION.exec(text)?.[1] : undefined;
     const target = steps.findLastIndex((s) => s.kind === 'bubble' || s.kind === 'sticker' || s.kind === 'emoji');
     if (reaction && EMOJI_ONLY.test(reaction) && target >= 0) {
-      steps.push({ kind: 'reaction', speaker: who, text: reaction.trim(), target });
+      push({ kind: 'reaction', speaker: who, text: reaction.trim(), target });
       return;
     }
     const sticker = text ? STICKER.exec(text)?.[1] : undefined;
-    if (sticker && isSticker(sticker)) steps.push({ kind: 'sticker', speaker: who, sticker, first });
-    else if (text && EMOJI_ONLY.test(text)) steps.push({ kind: 'emoji', speaker: who, text, first });
-    else steps.push({ kind: 'bubble', speaker: who, block, first });
+    if (sticker && isSticker(sticker)) push({ kind: 'sticker', speaker: who, sticker, first });
+    else if (text && EMOJI_ONLY.test(text)) push({ kind: 'emoji', speaker: who, text, first });
+    else push({ kind: 'bubble', speaker: who, block, first });
   };
 
   const narrate = (block: Block) => {
     const last = steps.at(-1);
-    if (last?.kind === 'narration') last.blocks.push(block);
-    else steps.push({ kind: 'narration', blocks: [block] });
+    // Narration joins the narration before it only inside the same pin group.
+    if (last?.kind === 'narration' && (last.pin ?? 0) === pinNow && !unpin) last.blocks.push(block);
+    else push({ kind: 'narration', blocks: [block] });
   };
 
-  for (const block of blocks) {
+  const read = (blocks: Block[]) => { for (const block of blocks) readBlock(block); };
+
+  const readBlock = (block: Block) => {
     if (block.kind === 'heading' && block.level === 1 && !title) {
       title = plainText(block.text);
       speaker = null;
-      continue;
+      return;
+    }
+    // Whatever a pin wraps is read as if it stood there alone, and marked as one group.
+    if (block.kind === 'container' && block.name === 'pin') {
+      const outer = pinNow;
+      pinNow = ++pins;
+      read(block.blocks);
+      pinNow = outer;
+      return;
+    }
+    if (block.kind === 'container' && block.name === 'unpin') {
+      unpin = true;
+      return;
     }
     if (block.kind === 'heading' && block.level <= 2) {
-      steps.push({ kind: 'scene', title: block.text });
+      push({ kind: 'scene', title: block.text });
       speaker = null;
-      continue;
+      return;
     }
     if (block.kind === 'container' && block.name === 'big') {
-      steps.push({ kind: 'big', blocks: block.blocks, tone: block.args });
+      push({ kind: 'big', blocks: block.blocks, tone: block.args });
       speaker = null;
-      continue;
+      return;
     }
     if (block.kind === 'container' && block.name === 'summary') {
-      steps.push({ kind: 'summary', blocks: block.blocks, title: block.args });
+      push({ kind: 'summary', blocks: block.blocks, title: block.args });
       speaker = null;
-      continue;
+      return;
     }
     if (block.kind === 'container' && block.name === 'note') {
-      steps.push({ kind: 'narration', blocks: block.blocks });
+      push({ kind: 'narration', blocks: block.blocks });
       speaker = null;
-      continue;
+      return;
     }
     if (block.kind === 'rule' || block.kind === 'heading') {
       speaker = null;
       if (block.kind === 'heading') narrate(block);
-      continue;
+      return;
     }
     if (block.kind === 'paragraph') {
       const m = SPEAKER.exec(block.text);
@@ -100,13 +128,15 @@ export function parseDeck(source: string, isSticker: (name: string) => boolean =
         speaker = m[1].trim();
         const rest = block.text.slice(m[0].length);
         if (rest.trim()) say(speaker, { kind: 'paragraph', text: rest });
-        continue;
+        return;
       }
     }
     // A block after a line of dialogue is more of the same speaker's turn; before any, it is narration.
     if (speaker) say(speaker, block);
     else narrate(block);
-  }
+  };
+
+  read(blocks);
 
   return { title, meta, speakers, steps };
 }

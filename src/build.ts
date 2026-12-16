@@ -12,6 +12,7 @@ export type Config = {
   title?: string;
   lang?: string;
   theme?: string;
+  pin?: string;
   cast?: Record<string, Partial<Actor>>;
   episodes?: string[];
 };
@@ -67,6 +68,7 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
       cast: entry.cast,
       lang,
       theme: config.theme ?? 'blue',
+      pin: config.pin,
       assets: 'assets',
       stickers,
       index: hasIndex ? { href: 'index.html', title: seriesTitle } : undefined,

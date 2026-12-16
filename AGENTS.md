@@ -14,7 +14,7 @@ The input is the Markdown people already write for dialogue articles (`**Name**:
 - `src/deck.ts` reads one article into steps: scenes, narration, bubbles, stickers, reactions, summaries, big emoji, and big slides. It knows blocks, not HTML or files.
 - `src/render.ts` writes the HTML of a thread and of the list of threads.
 - `src/build.ts` reads a folder (or one file) and returns the site's files in memory. `src/cli.ts` writes them or serves them.
-- `src/assets/` is copied into every site: `deck.css`, `deck.js` (the browser script: reveal while reading, step by step while presenting), and the built-in stickers.
+- `src/assets/` is copied into every site: `deck.css`, `deck.js` (the browser script: reveal while reading, step by step while presenting, and the pinned panel on a wide screen), and the built-in stickers.
 - `examples/demo/` is an invented two-part series that shows every kind of step.
 
 ## Visibility

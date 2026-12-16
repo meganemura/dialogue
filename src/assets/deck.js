@@ -65,7 +65,7 @@ function setCursor(next, animate) {
   history.replaceState(null, '', `#${cursor + 1}`);
   bar.style.width = `${((cursor + 1) / steps.length) * 100}%`;
   const step = steps[cursor];
-  if (!step) { scrollTo({ top: 0 }); return; }
+  if (!step) { scrollTo({ top: 0 }); pinFor(-1); return; }
   if (animate && forward && !reduced && step.classList.contains('line') && !step.classList.contains('first')) {
     step.classList.add('shown');
   } else if (animate && forward && !reduced && step.classList.contains('line')) {
@@ -75,6 +75,7 @@ function setCursor(next, animate) {
     step.classList.add('shown');
   }
   follow(step);
+  pinFor(cursor);
 }
 
 // A new speaker's turn starts with the typing dots, as in a chat; a held key skips them.
@@ -100,6 +101,7 @@ function finishPending() {
   step.classList.remove('hidden');
   step.classList.add('shown');
   follow(step);
+  pinFor(cursor);
 }
 
 function follow(step) {
@@ -124,6 +126,7 @@ function present(on) {
     history.replaceState(null, '', url);
     steps.forEach((step) => step.classList.remove('hidden', 'shown'));
     steps[cursor]?.scrollIntoView({ block: 'center' });
+    dispatchEvent(new Event('scroll'));
   }
 }
 
@@ -160,6 +163,68 @@ thread.addEventListener('click', (event) => {
 });
 
 button?.addEventListener('click', () => present(!body.classList.contains('present')));
+
+// On a wide screen, a pinned group stays on the left while the talk goes on at the right, so nobody
+// scrolls back up to read it. `::: pin` makes a group of anything; code, diagrams, and tables in a row
+// make one by themselves unless the page says data-pin="manual". The next group replaces it; a scene
+// or a `::: unpin` clears it.
+const pin = document.createElement('aside');
+pin.className = 'pin';
+pin.setAttribute('aria-hidden', 'true');
+body.append(pin);
+const auto = body.dataset.pin !== 'manual';
+let pinned = [];
+
+function isWide(step) {
+  return auto && !step.dataset.pin && step.classList.contains('line') && step.querySelector('.bubble.wide');
+}
+
+function pinFor(last) {
+  let group = [];
+  let key = null;
+  for (let k = 0; k <= last && k < steps.length; k++) {
+    const step = steps[k];
+    if (step.classList.contains('reaction')) continue;
+    if (step.classList.contains('scene') || step.hasAttribute('data-unpin')) { group = []; key = null; }
+    const own = step.dataset.pin ? `pin-${step.dataset.pin}` : isWide(step) ? `wide-${k}` : null;
+    if (!own) { if (key?.startsWith('wide')) key = 'gap'; continue; }
+    // Wide lines in a row share the key of the first, so they pin together.
+    const next = own.startsWith('wide') && key?.startsWith('wide') ? key : own;
+    if (next !== key) group = [];
+    group.push(step);
+    key = next;
+  }
+  if (group.length === pinned.length && group.every((s, k) => s === pinned[k])) return;
+  pinned.forEach((s) => s.classList.remove('is-pinned'));
+  group.forEach((s) => s.classList.add('is-pinned'));
+  pinned = group;
+  pin.replaceChildren(...group.map(copyOf));
+  body.classList.toggle('pinning', group.length > 0);
+}
+
+// The panel holds a copy without the step's state, so it never hides, and without reaction badges,
+// which are steps of their own.
+function copyOf(step) {
+  const copy = step.cloneNode(true);
+  copy.classList.remove('step', 'hidden', 'shown', 'waiting', 'is-pinned');
+  copy.removeAttribute('data-step');
+  copy.removeAttribute('id');
+  copy.querySelectorAll('.reactions').forEach((r) => r.remove());
+  return copy;
+}
+
+// While reading, what counts as passed is what has scrolled above the middle of the screen.
+let reading = 0;
+addEventListener('scroll', () => {
+  if (body.classList.contains('present') || reading) return;
+  reading = requestAnimationFrame(() => {
+    reading = 0;
+    const middle = innerHeight * 0.5;
+    let last = -1;
+    steps.forEach((step, k) => { if (step.getBoundingClientRect().top < middle) last = k; });
+    pinFor(last);
+  });
+}, { passive: true });
 
 if (new URLSearchParams(location.search).has('present')) present(true);
 else startReading();
