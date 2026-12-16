@@ -209,11 +209,20 @@ function pinFor(last) {
   const before = moving ? where() : null;
   const leaving = moving ? [...pin.children].map((copy, k) => [copy, copy.getBoundingClientRect(), pinned[k]]) : [];
   const sources = moving ? group.map((step) => step.getBoundingClientRect()) : [];
+  // The talk changes width, and every line above rewraps: on a long page that moves the newest
+  // step thousands of pixels. The page is scrolled at once by that much, so the step stays where
+  // the eye is, and the glide below only draws the short way each line really moves.
+  const anchor = steps[last];
+  const anchorTop = anchor?.offsetHeight ? anchor.getBoundingClientRect().top : null;
   pinned.forEach((s) => s.classList.remove('is-pinned'));
   group.forEach((s) => s.classList.add('is-pinned'));
   pinned = group;
   pin.replaceChildren(...group.map(copyOf));
   body.classList.toggle('pinning', group.length > 0);
+  if (anchorTop !== null) {
+    const moved = anchor.getBoundingClientRect().top - anchorTop;
+    if (moved) scrollTo({ top: scrollY + moved, behavior: 'instant' });
+  }
   if (!moving) return;
   glide(before);
   // What leaves the panel flies back to its place in the talk; what arrives flies out of it.
