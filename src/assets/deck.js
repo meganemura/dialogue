@@ -226,7 +226,7 @@ function pinFor(last) {
 // block flies as a stand-in between the two places. A stand-in is used because the panel scrolls,
 // and would clip its own child while that child is still outside it.
 const wideEnough = matchMedia('(min-width: 1000px)');
-const MOVE = { duration: 450, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+const MOVE = { duration: 800, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
 
 function where() {
   const seen = new Map();
