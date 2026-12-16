@@ -227,9 +227,14 @@ function pinFor(last) {
   glide(before);
   // What leaves the panel flies back to its place in the talk; what arrives flies out of it.
   for (const [copy, from, home] of leaving) {
-    if (!home.isConnected || home.classList.contains('hidden')) continue;
+    const to = home.isConnected && !home.classList.contains('hidden') ? home.getBoundingClientRect() : null;
+    // A home off the screen would pull the block across the talk on its way out; it fades where it is.
+    if (!to || to.bottom < 0 || to.top > innerHeight) {
+      fade(copy, from);
+      continue;
+    }
     home.animate([{ opacity: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], MOVE);
-    fly(copy, from, home.getBoundingClientRect(), true);
+    fly(copy, from, to, true);
   }
   [...pin.children].forEach((copy, k) => {
     if (!sources[k].width) return;
@@ -264,20 +269,31 @@ function glide(before) {
   }
 }
 
-function fly(node, from, to, fade) {
+function fade(node, from) {
+  const holder = flight(node, from);
+  holder.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateX(-24px)' }], { ...MOVE, duration: MOVE.duration / 2 })
+    .finished.then(() => holder.remove(), () => holder.remove());
+}
+
+function flight(node, at) {
   const holder = document.createElement('div');
   holder.className = 'pin-flight';
   holder.setAttribute('aria-hidden', 'true');
   const stand = node.cloneNode(true);
   stand.style.visibility = '';
   holder.append(stand);
-  // Laid out at its final size, so the last frame matches what it stands in for.
-  Object.assign(holder.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px` });
+  Object.assign(holder.style, { left: `${at.left}px`, top: `${at.top}px`, width: `${at.width}px` });
   body.append(holder);
+  return holder;
+}
+
+function fly(node, from, to, dim) {
+  // Laid out at its final size, so the last frame matches what it stands in for.
+  const holder = flight(node, to);
   const start = { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`, opacity: 1 };
-  const flight = holder.animate([start, { transform: 'none', opacity: fade ? 0.6 : 1 }], MOVE);
-  flight.finished.then(() => holder.remove(), () => holder.remove());
-  return flight;
+  const motion = holder.animate([start, { transform: 'none', opacity: dim ? 0.6 : 1 }], MOVE);
+  motion.finished.then(() => holder.remove(), () => holder.remove());
+  return motion;
 }
 
 // The panel holds a copy without the step's state, so it never hides, and without reaction badges,
