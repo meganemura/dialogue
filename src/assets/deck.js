@@ -19,7 +19,7 @@ const diagrams = document.querySelectorAll('pre.mermaid');
 if (diagrams.length) {
   try {
     const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs');
-    mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict', flowchart: { useMaxWidth: true } });
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict', flowchart: { useMaxWidth: true, wrappingWidth: 420 } });
     await mermaid.run({ nodes: diagrams });
   } catch {
     // Offline or blocked: the diagram's source stays readable as text.
