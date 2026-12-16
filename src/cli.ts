@@ -1,4 +1,4 @@
-// The talkdeck command: build a folder of dialogue articles into a static site, or serve it while you write.
+// The dialogue command: build a folder of dialogue articles into a static site, or serve it while you write.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -6,8 +6,8 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { build } from './build.ts';
 
 const USAGE = `Usage:
-  talkdeck build <folder|file.md> [--out <folder>]   write the site (default: _site)
-  talkdeck serve <folder|file.md> [--port <n>]       serve it, rebuilt on every request (default port: 4321)
+  dialogue build <folder|file.md> [--out <folder>]   write the site (default: _site)
+  dialogue serve <folder|file.md> [--port <n>]       serve it, rebuilt on every request (default port: 4321)
 `;
 
 const TYPES: Record<string, string> = {

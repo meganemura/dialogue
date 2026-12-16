@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { build } from '../src/build.ts';
 
 function series(files: Record<string, string>): string {
-  const dir = mkdtempSync(join(tmpdir(), 'talkdeck-'));
+  const dir = mkdtempSync(join(tmpdir(), 'dialogue-'));
   for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, name), text);
   return dir;
 }

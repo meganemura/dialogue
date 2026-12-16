@@ -1,6 +1,6 @@
-# talkdeck
+# dialogue
 
-talkdeck は、Markdown で書いた会話劇をチャット風のページにします。
+dialogue は、Markdown で書いた会話劇をチャット風のページにします。
 Web では吹き出しのスレッドとして読めます。
 同じページを、縦にスクロールするスライドとして登壇でも使えます。
 
@@ -57,7 +57,7 @@ title: "シリーズ名 第 1 回: 何の回か"
 ## 登場人物
 
 最初に話す人が右に座ります。チャットアプリの「自分」と同じです。ほかの人は左です。
-決めたいときは、フォルダに `talkdeck.json` を置きます。
+決めたいときは、フォルダに `dialogue.json` を置きます。
 
 ```json
 {
@@ -76,11 +76,11 @@ title: "シリーズ名 第 1 回: 何の回か"
 
 ## ビルドと発表
 
-talkdeck には Node 22.18 以降が要ります。
+dialogue には Node 22.18 以降が要ります。
 
 ```sh
-node bin/talkdeck.js serve examples/demo         # http://localhost:4321/、リクエストのたびに作り直す
-node bin/talkdeck.js build examples/demo --out _site
+node bin/dialogue.js serve examples/demo         # http://localhost:4321/、リクエストのたびに作り直す
+node bin/dialogue.js build examples/demo --out _site
 ```
 
 ページで `p` を押すか、`?present` を付けて開くと発表になります。

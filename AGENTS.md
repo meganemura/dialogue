@@ -4,7 +4,7 @@ Context for agents that work in this repository.
 
 ## What this is
 
-talkdeck turns dialogue written in Markdown into chat-style pages: a thread of bubbles to read on the web, and the same page as a vertical slide deck to present on stage.
+dialogue turns a conversation written in Markdown into chat-style pages: a thread of bubbles to read on the web, and the same page as a vertical slide deck to present on stage.
 A folder of articles is a series: each article is one thread, and the folder's index lists the threads the way a messages app lists conversations.
 The input is the Markdown people already write for dialogue articles (`**Name**: words`), so an article needs no change to become a deck.
 
@@ -36,6 +36,6 @@ Do not reference private tools, private repositories, or internal working docume
 ## Commands
 
 - `npm test` runs the tests.
-- `node bin/talkdeck.js build <folder|file.md> --out <folder>` writes a site.
-- `node bin/talkdeck.js serve <folder|file.md> --port 4321` serves it, rebuilt on every request.
+- `node bin/dialogue.js build <folder|file.md> --out <folder>` writes a site.
+- `node bin/dialogue.js serve <folder|file.md> --port 4321` serves it, rebuilt on every request.
 - `npm run demo` serves the example series.

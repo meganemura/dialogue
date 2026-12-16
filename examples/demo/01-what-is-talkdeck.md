@@ -1,5 +1,5 @@
 ---
-title: "talkdeck demo, part 1: a talk as a chat"
+title: "dialogue demo, part 1: a talk as a chat"
 ---
 
 Two people talk about the tool that draws this page.

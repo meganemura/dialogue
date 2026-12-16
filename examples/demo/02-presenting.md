@@ -1,5 +1,5 @@
 ---
-title: "talkdeck demo, part 2: on stage"
+title: "dialogue demo, part 2: on stage"
 ---
 
 ## Presenting

@@ -1,6 +1,6 @@
-# talkdeck
+# dialogue
 
-talkdeck turns dialogue written in Markdown into chat-style pages.
+dialogue turns a conversation written in Markdown into chat-style pages.
 Read a page on the web as a thread of bubbles, or present the same page on stage as a vertical slide deck.
 
 - One article is one thread. A folder of articles is a series, listed like the conversations of a messages app.
@@ -56,7 +56,7 @@ Put `stickers/<name>.png` (or `.svg`, `.gif`, `.webp`) in the folder to add your
 ## Cast
 
 The first speaker sits on the right, as "me" does in a chat app; everyone else sits on the left.
-To choose, put `talkdeck.json` in the folder:
+To choose, put `dialogue.json` in the folder:
 
 ```json
 {
@@ -75,11 +75,11 @@ The opening paragraphs of `README.md` introduce the series on its list of thread
 
 ## Build and present
 
-talkdeck needs Node 22.18 or later.
+dialogue needs Node 22.18 or later.
 
 ```sh
-node bin/talkdeck.js serve examples/demo         # http://localhost:4321/, rebuilt on every request
-node bin/talkdeck.js build examples/demo --out _site
+node bin/dialogue.js serve examples/demo         # http://localhost:4321/, rebuilt on every request
+node bin/dialogue.js build examples/demo --out _site
 ```
 
 On a page, press `p` (or open it with `?present`) to present.

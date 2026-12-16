@@ -19,7 +19,7 @@ export type Site = Map<string, string | Buffer>;
 
 const ASSETS = join(dirname(fileURLToPath(import.meta.url)), 'assets');
 const IMAGE = /\.(png|jpe?g|gif|svg|webp|avif)$/i;
-const CONFIG = 'talkdeck.json';
+const CONFIG = 'dialogue.json';
 
 export function readConfig(dir: string): Config {
   const file = join(dir, CONFIG);
