@@ -244,7 +244,8 @@ export function renderBlock(block: Block, rewrite?: LinkRewrite): string {
       return `<h${block.level}>${renderInline(block.text, rewrite)}</h${block.level}>`;
     case 'code':
       if (block.lang === 'mermaid') return `<pre class="mermaid">${escapeHtml(block.text)}</pre>`;
-      return `<pre class="code"${block.lang ? ` data-lang="${escapeHtml(block.lang)}"` : ''}><code>${escapeHtml(block.text)}</code></pre>`;
+      // One span per line, so a wrapped line can hang under its own start.
+      return `<pre class="code"${block.lang ? ` data-lang="${escapeHtml(block.lang)}"` : ''}><code>${block.text.split('\n').map((line) => `<span class="ln">${escapeHtml(line) || ' '}</span>`).join('')}</code></pre>`;
     case 'quote':
       return `<blockquote>${renderBlocks(block.blocks, rewrite)}</blockquote>`;
     case 'list': {

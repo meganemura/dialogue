@@ -33,3 +33,7 @@ test('a list item continues on lazy lines and nests under its indent', () => {
 test('a mermaid fence becomes a diagram source', () => {
   assert.equal(html('```mermaid\nA-->B\n```'), '<pre class="mermaid">A--&gt;B</pre>');
 });
+
+test('code keeps each line in its own span, so a long line can wrap under itself', () => {
+  assert.equal(html('```ruby\na < b\n\nc\n```'), '<pre class="code" data-lang="ruby"><code><span class="ln">a &lt; b</span><span class="ln"> </span><span class="ln">c</span></code></pre>');
+});

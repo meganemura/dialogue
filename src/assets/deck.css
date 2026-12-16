@@ -145,6 +145,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   border-radius: 19px;
   overflow-wrap: anywhere;
   line-height: 1.45;
+  max-width: 100%;
 }
 .left .bubble { background: var(--left); color: var(--left-fg); }
 .right .bubble { background: var(--actor, var(--right)); color: var(--right-fg); }
@@ -168,7 +169,10 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 }
 
 .bubble.code { padding: 0; background: var(--code-bg) !important; color: var(--code-fg) !important; }
-.bubble.code pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-size: 0.8em; line-height: 1.5; }
+/* A long line of code wraps instead of running past the bubble: a reader on a phone and an audience
+   in a hall cannot scroll sideways. Wrapped lines indent a little so they read as one line. */
+.bubble.code pre { margin: 0; padding: 12px 14px; font-size: 0.8em; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.code .ln { display: block; padding-left: 2ch; text-indent: -2ch; }
 .bubble.code pre[data-lang]::before { content: attr(data-lang); display: block; font-size: 0.8em; color: #8e8e93; margin-bottom: 6px; }
 
 .bubble.diagram { background: #ffffff !important; color: #111 !important; border: 0.5px solid var(--line); padding: 10px; }
