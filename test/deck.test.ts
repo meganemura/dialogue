@@ -59,3 +59,8 @@ test('a plus with text, or with nothing to react to, stays a line', () => {
   assert.deepEqual(kinds('**Mio**: +1 agreed'), ['Mio:paragraph']);
   assert.deepEqual(kinds('**Mio**: +👍'), ['Mio:paragraph']);
 });
+
+test('a summary container is its own step, with an optional title', () => {
+  const step = parseDeck('::: summary In short\n- a\n:::').steps[0];
+  assert.ok(step.kind === 'summary' && step.title === 'In short' && step.blocks[0].kind === 'list');
+});

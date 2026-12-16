@@ -16,7 +16,8 @@ export type Step =
   | { kind: 'emoji'; speaker: string; text: string; first: boolean }
   // A reaction is drawn on an earlier line (its target, an index into steps), as a chat app pins it to a bubble.
   | { kind: 'reaction'; speaker: string; text: string; target: number }
-  | { kind: 'big'; blocks: Block[]; tone: string };
+  | { kind: 'big'; blocks: Block[]; tone: string }
+  | { kind: 'summary'; blocks: Block[]; title: string };
 
 export type Deck = {
   title: string;
@@ -75,6 +76,11 @@ export function parseDeck(source: string, isSticker: (name: string) => boolean =
     }
     if (block.kind === 'container' && block.name === 'big') {
       steps.push({ kind: 'big', blocks: block.blocks, tone: block.args });
+      speaker = null;
+      continue;
+    }
+    if (block.kind === 'container' && block.name === 'summary') {
+      steps.push({ kind: 'summary', blocks: block.blocks, title: block.args });
       speaker = null;
       continue;
     }

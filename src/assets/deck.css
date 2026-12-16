@@ -215,6 +215,43 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .typing i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes dot { 0%, 60%, 100% { opacity: 0.25; transform: translateY(0); } 30% { opacity: 0.8; transform: translateY(-3px); } }
 
+/* A summary in the look of a generated one: a soft gradient frame and a sparkle. */
+.summary {
+  --glow: linear-gradient(120deg, #7c5cff, #2f9bff 35%, #1fd1b9 65%, #ff6fb5);
+  margin: 26px auto;
+  max-width: 92%;
+  padding: 2px;
+  border-radius: 20px;
+  background: var(--glow);
+  box-shadow: 0 6px 24px rgba(124, 92, 255, 0.18);
+}
+.summary > header, .summary > .glow { background: var(--bg); }
+.summary > header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px 4px;
+  border-radius: 18px 18px 0 0;
+  font-size: 0.82em;
+  font-weight: 700;
+}
+.summary .label { background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.summary .spark { font-size: 1.1em; }
+.summary > .glow { padding: 4px 16px 14px; border-radius: 0 0 18px 18px; font-size: 0.95em; }
+.summary > .glow > :first-child { margin-top: 0.3em; }
+.summary > .glow > :last-child { margin-bottom: 0; }
+.summary ul, .summary ol { padding-left: 1.2em; }
+.summary li + li { margin-top: 0.25em; }
+/* While presenting, its lines appear one after another, the way generated text streams in. */
+.present .summary.shown > .glow > *, .present .summary.shown li { animation: stream 0.5s both; }
+.present .summary.shown li:nth-child(2) { animation-delay: 0.25s; }
+.present .summary.shown li:nth-child(3) { animation-delay: 0.5s; }
+.present .summary.shown li:nth-child(4) { animation-delay: 0.75s; }
+.present .summary.shown li:nth-child(n+5) { animation-delay: 1s; }
+.present .summary.shown .spark { display: inline-block; animation: spin 0.9s ease-out; }
+@keyframes stream { from { opacity: 0; filter: blur(4px); transform: translateY(4px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes spin { from { transform: rotate(-90deg) scale(0.4); } to { transform: none; } }
+
 /* A big slide: one thing, in the middle of the screen. */
 .big {
   min-height: 100vh;

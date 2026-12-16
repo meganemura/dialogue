@@ -5,6 +5,12 @@ title: "talkdeck demo, part 1: a talk as a chat"
 Two people talk about the tool that draws this page.
 Mio asks. Ren knows.
 
+::: summary
+- A line is a bold name, a colon, and the words.
+- Stickers, reactions, and big emoji sit in the thread.
+- `::: big` puts one line in the middle of the screen.
+:::
+
 ## 1. Lines of dialogue
 
 **Mio**: What does a line of dialogue look like in Markdown?

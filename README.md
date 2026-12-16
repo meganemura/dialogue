@@ -5,7 +5,7 @@ Read a page on the web as a thread of bubbles, or present the same page on stage
 
 - One article is one thread. A folder of articles is a series, listed like the conversations of a messages app.
 - The input is the Markdown that dialogue articles already use: `**Name**: words`.
-- Stickers, reactions, big emoji, and a big slide that puts one line in the middle of the screen.
+- Stickers, reactions, an ✨ summary card, big emoji, and a big slide that puts one line in the middle of the screen.
 - Presenting reveals one step per key press. A new speaker types first, as in a chat.
 - Static HTML. A page reads in full without its script.
 
@@ -43,6 +43,7 @@ in the middle of the screen.
 | Text before any line, or after a scene | Narration, centered and small. |
 | `## Heading` | A scene break. It ends the turn. |
 | `::: note` ... `:::` | Narration between turns. |
+| `::: summary` ... `:::` | A summary card in the look of a generated one, with a sparkle and a gradient frame. `::: summary Key points` sets its title. While presenting, its lines stream in. |
 | `::: big` ... `:::` | A big slide, one screen tall. `::: big accent`, `::: big quiet`, and `::: big dark` change its tone. |
 | `**Name**: :ok:` | A sticker, when `ok` is a built-in sticker or an image in the folder's `stickers/`. |
 | `**Name**: +👍` | A reaction pinned to the corner of the bubble before it, as a tapback. While presenting it pops in as its own step. |

@@ -5,12 +5,12 @@ import { type Actor, type Deck, type Step, castOf } from './deck.ts';
 import { escapeHtml, type LinkRewrite, plainText, renderBlock, renderBlocks, renderInline } from './markdown.ts';
 
 export type Words = {
-  present: string; read: string; back: string; next: string; prev: string; threads: string; typing: string;
+  present: string; read: string; summary: string; back: string; next: string; prev: string; threads: string; typing: string;
 };
 
 const WORDS: Record<string, Words> = {
-  en: { present: 'Present', read: 'Read', back: 'Threads', next: 'Next', prev: 'Previous', threads: 'Threads', typing: 'typing' },
-  ja: { present: '発表する', read: '読む', back: 'スレッド', next: '次へ', prev: '前へ', threads: 'スレッド', typing: '入力中' },
+  en: { present: 'Present', read: 'Read', summary: 'Summary', back: 'Threads', next: 'Next', prev: 'Previous', threads: 'Threads', typing: 'typing' },
+  ja: { present: '発表する', read: '読む', summary: 'まとめ', back: 'スレッド', next: '次へ', prev: '前へ', threads: 'スレッド', typing: '入力中' },
 };
 
 export function wordsFor(lang: string): Words {
@@ -94,6 +94,10 @@ function renderStep(step: Step, page: DeckPage, n: number, last: boolean, reacti
       return `<h2 ${at.replace('%', 'scene')} id="${sceneId(step.title, n)}">${renderInline(step.title, rewrite)}</h2>`;
     case 'narration':
       return `<div ${at.replace('%', 'narration')}>${renderBlocks(step.blocks, rewrite)}</div>`;
+    case 'summary': {
+      const title = step.title ? renderInline(step.title, rewrite) : escapeHtml(wordsFor(page.lang).summary);
+      return `<aside ${at.replace('%', 'summary')}><header><span class="spark" aria-hidden="true">✨</span><span class="label">${title}</span></header><div class="glow">${renderBlocks(step.blocks, rewrite)}</div></aside>`;
+    }
     case 'big':
       return `<section ${at.replace('%', `big${step.tone ? ` tone-${escapeHtml(step.tone)}` : ''}`)}><div>${renderBlocks(step.blocks, rewrite)}</div></section>`;
     case 'bubble':
