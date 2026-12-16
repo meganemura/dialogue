@@ -74,8 +74,9 @@ function setCursor(next, animate) {
   } else if (animate && !reduced) {
     step.classList.add('shown');
   }
-  follow(step);
+  // The layout settles first, so the scroll aims at where the step ends up.
   pinFor(cursor);
+  follow(step);
 }
 
 // A new speaker's turn starts with the typing dots, as in a chat; a held key skips them.
@@ -100,8 +101,9 @@ function finishPending() {
   dots.remove();
   step.classList.remove('hidden');
   step.classList.add('shown');
-  follow(step);
+  // The layout settles first, so the scroll aims at where the step ends up.
   pinFor(cursor);
+  follow(step);
 }
 
 function follow(step) {
@@ -195,11 +197,70 @@ function pinFor(last) {
     key = next;
   }
   if (group.length === pinned.length && group.every((s, k) => s === pinned[k])) return;
+  const moving = !reduced && wideEnough.matches;
+  const before = moving ? where() : null;
+  const leaving = moving ? [...pin.children].map((copy, k) => [copy, copy.getBoundingClientRect(), pinned[k]]) : [];
+  const sources = moving ? group.map((step) => step.getBoundingClientRect()) : [];
   pinned.forEach((s) => s.classList.remove('is-pinned'));
   group.forEach((s) => s.classList.add('is-pinned'));
   pinned = group;
   pin.replaceChildren(...group.map(copyOf));
   body.classList.toggle('pinning', group.length > 0);
+  if (!moving) return;
+  glide(before);
+  // What leaves the panel flies back to its place in the talk; what arrives flies out of it.
+  for (const [copy, from, home] of leaving) {
+    if (!home.isConnected || home.classList.contains('hidden')) continue;
+    home.animate([{ opacity: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], MOVE);
+    fly(copy, from, home.getBoundingClientRect(), true);
+  }
+  [...pin.children].forEach((copy, k) => {
+    if (!sources[k].width) return;
+    copy.style.visibility = 'hidden';
+    fly(copy, sources[k], copy.getBoundingClientRect(), false).finished.then(() => { copy.style.visibility = ''; }, () => { copy.style.visibility = ''; });
+  });
+}
+
+// The move between the talk and the panel is drawn, not jumped: everything in the thread keeps
+// its place on screen for a moment and glides to its new one (the FLIP technique), and a pinned
+// block flies as a stand-in between the two places. A stand-in is used because the panel scrolls,
+// and would clip its own child while that child is still outside it.
+const wideEnough = matchMedia('(min-width: 1000px)');
+const MOVE = { duration: 450, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' };
+
+function where() {
+  const seen = new Map();
+  for (const node of thread.children) {
+    const rect = node.getBoundingClientRect();
+    if (rect.height && rect.bottom > -innerHeight && rect.top < innerHeight * 2) seen.set(node, rect);
+  }
+  return seen;
+}
+
+function glide(before) {
+  for (const [node, was] of before) {
+    const now = node.getBoundingClientRect();
+    const dx = was.left - now.left;
+    const dy = was.top - now.top;
+    if (Math.abs(dx) + Math.abs(dy) < 1 || !now.height) continue;
+    node.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], MOVE);
+  }
+}
+
+function fly(node, from, to, fade) {
+  const holder = document.createElement('div');
+  holder.className = 'pin-flight';
+  holder.setAttribute('aria-hidden', 'true');
+  const stand = node.cloneNode(true);
+  stand.style.visibility = '';
+  holder.append(stand);
+  // Laid out at its final size, so the last frame matches what it stands in for.
+  Object.assign(holder.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px` });
+  body.append(holder);
+  const start = { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`, opacity: 1 };
+  const flight = holder.animate([start, { transform: 'none', opacity: fade ? 0.6 : 1 }], MOVE);
+  flight.finished.then(() => holder.remove(), () => holder.remove());
+  return flight;
 }
 
 // The panel holds a copy without the step's state, so it never hides, and without reaction badges,
