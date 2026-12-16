@@ -6,6 +6,12 @@ const thread = document.querySelector('.thread');
 const steps = [...document.querySelectorAll('.step')].sort((a, b) => a.dataset.step - b.dataset.step);
 const button = document.querySelector('.bar .mode');
 const bar = document.querySelector('.progress span');
+// ?theme=green tries another theme without a rebuild.
+const asked = new URLSearchParams(location.search).get('theme');
+if (asked && /^[a-z][a-z0-9-]*$/.test(asked)) {
+  body.className = body.className.replace(/\s*theme-[\w-]+/g, '');
+  if (asked !== 'blue') body.classList.add(`theme-${asked}`);
+}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Diagrams are drawn before anything is hidden, because Mermaid cannot measure a hidden element.

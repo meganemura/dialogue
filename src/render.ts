@@ -23,6 +23,7 @@ export type DeckPage = {
   deck: Deck;
   cast: Map<string, Actor>;
   lang: string;
+  theme: string;
   assets: string;
   stickers: Map<string, string>;
   index?: PageLink;
@@ -62,7 +63,7 @@ ${deck.meta.description ? `<meta name="description" content="${escapeHtml(deck.m
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="${assets}/deck.js"></script>
 </head>
-<body class="deck">
+<body class="deck${themeClass(page.deck.meta.theme ?? page.theme)}">
 <header class="bar">
 ${page.index ? `<a class="back" href="${escapeHtml(page.index.href)}" aria-label="${escapeHtml(words.back)}">‹ <span>${escapeHtml(words.back)}</span></a>` : '<span class="back"></span>'}
 <div class="who">${header.map((a) => avatar(a)).join('')}<h1>${escapeHtml(deck.title)}</h1></div>
@@ -124,6 +125,11 @@ function bubbleShape(block: { kind: string; lang?: string }): string {
   return '';
 }
 
+// A theme is a class on the body; deck.css holds what each looks like. Unknown names fall back to the default.
+function themeClass(theme: string | undefined): string {
+  return theme && /^[a-z][a-z0-9-]*$/.test(theme) && theme !== 'blue' ? ` theme-${theme}` : '';
+}
+
 function sceneId(title: string, n: number): string {
   const slug = plainText(title).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
   return slug ? `s-${slug}` : `s-${n}`;
@@ -151,6 +157,7 @@ export type SeriesEntry = { href: string; deck: Deck; cast: Map<string, Actor> }
 export type SeriesPage = {
   title: string;
   lang: string;
+  theme: string;
   assets: string;
   intro: string;
   entries: SeriesEntry[];
@@ -183,7 +190,7 @@ export function renderSeries(page: SeriesPage): string {
 <link rel="stylesheet" href="${page.assets}/deck.css">
 <style>${castStyle(cast)}</style>
 </head>
-<body class="series">
+<body class="series${themeClass(page.theme)}">
 <header class="bar"><span class="back"></span><div class="who"><h1>${escapeHtml(words.threads)}</h1></div><span class="mode"></span></header>
 <main>
 <h2 class="series-title">${escapeHtml(page.title)}</h2>

@@ -69,6 +69,8 @@ To choose, put `dialogue.json` in the folder:
 }
 ```
 
+`"theme": "green"` draws the green theme: a soft blue room, white bubbles for others and green bubbles for the right side, and faces at the top of each turn. The default is `"blue"`. An article can choose its own with `theme:` in its front matter, and `?theme=green` on a page tries a theme without a rebuild.
+
 `avatar` is a letter or an emoji, and `image` is a path to a picture.
 `episodes` lists the articles in order; without it, every `.md` file but `README.md` is an episode, in name order, and a file with no dialogue is left out.
 The opening paragraphs of `README.md` introduce the series on its list of threads.

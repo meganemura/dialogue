@@ -11,6 +11,7 @@ import { renderDeck, renderSeries, type SeriesEntry, splitTitle } from './render
 export type Config = {
   title?: string;
   lang?: string;
+  theme?: string;
   cast?: Record<string, Partial<Actor>>;
   episodes?: string[];
 };
@@ -65,6 +66,7 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
       deck: entry.deck,
       cast: entry.cast,
       lang,
+      theme: config.theme ?? 'blue',
       assets: 'assets',
       stickers,
       index: hasIndex ? { href: 'index.html', title: seriesTitle } : undefined,
@@ -78,7 +80,7 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
     // The README's opening narration introduces the series; its table of contents is the list itself.
     const intro = readme ? introOf(readmePath, files) : '';
     const entries: SeriesEntry[] = decks.map((d) => ({ href: htmlName(d.file), deck: d.deck, cast: d.cast }));
-    site.set('index.html', renderSeries({ title: seriesTitle, lang, assets: 'assets', intro, entries }));
+    site.set('index.html', renderSeries({ title: seriesTitle, lang, theme: config.theme ?? 'blue', assets: 'assets', intro, entries }));
     for (const file of imageFiles(dir, options.exclude)) site.set(file.split(sep).join('/'), readFileSync(join(dir, file)));
   }
   return site;

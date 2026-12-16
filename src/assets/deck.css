@@ -229,7 +229,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   background: var(--glow);
   box-shadow: 0 6px 24px rgba(124, 92, 255, 0.18);
 }
-.summary > header, .summary > .glow { background: var(--bg); }
+.summary > header, .summary > .glow { background: var(--card, var(--bg)); }
 .summary > header {
   display: flex;
   align-items: center;
@@ -332,6 +332,71 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .threads strong { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .threads .preview { color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .threads .count { color: var(--muted); font-size: 13px; align-self: start; padding-top: 4px; }
+
+/* The green theme: a soft blue room, white bubbles for others and green for me, a corner pointing up
+   at the speaker, and faces at the top of a turn. Chosen with "theme": "green". */
+.theme-green {
+  --bg: #a6bedd;
+  --fg: #1d2633;
+  --muted: #44546b;
+  --line: rgba(29, 38, 51, 0.15);
+  --left: #ffffff;
+  --left-fg: #111114;
+  --right: #8ee27c;
+  --right-fg: #10210c;
+  --accent: #1f8f45;
+  --bar: rgba(166, 190, 221, 0.9);
+  --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-green {
+    --bg: #1c2633;
+    --fg: #eef2f7;
+    --muted: #9aa8bb;
+    --left: #2e3a4a;
+    --left-fg: #eef2f7;
+    --right: #5cb85a;
+    --right-fg: #0b1a09;
+    --accent: #6fd389;
+    --bar: rgba(28, 38, 51, 0.9);
+    --card: #26313f;
+  }
+}
+.theme-green .line { align-items: flex-start; }
+.theme-green .line.first .say { padding-top: 0; }
+.theme-green .bubble { border-radius: 18px; }
+.theme-green .line.left.first .bubble { border-top-left-radius: 4px; }
+.theme-green .line.right.first .bubble { border-top-right-radius: 4px; }
+.theme-green .line.left.last .bubble { border-bottom-left-radius: 18px; }
+.theme-green .line.right.last .bubble { border-bottom-right-radius: 18px; }
+.theme-green .line.left.first .bubble:not(.wide)::before,
+.theme-green .line.right.first .bubble:not(.wide)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 12px;
+  background: inherit;
+}
+.theme-green .line.left.first .bubble:not(.wide)::before { left: -6px; clip-path: polygon(100% 0, 0 0, 100% 100%); }
+.theme-green .line.right.first .bubble:not(.wide)::before { right: -6px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.theme-green .right .bubble { background: var(--right); color: var(--right-fg); }
+.theme-green .name { color: var(--muted); font-size: 12px; }
+.theme-green .line.first .name + .bubble, .theme-green .line.first .name + .stamp { margin-top: 2px; }
+.theme-green .scene {
+  color: #fff;
+}
+.theme-green .scene {
+  width: fit-content;
+  margin: 30px auto 14px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(29, 38, 51, 0.32);
+}
+.theme-green .narration { color: var(--muted); }
+.theme-green .threads a:hover { background: rgba(255, 255, 255, 0.25); }
+.theme-green .nav { background: var(--left); }
+.theme-green .bubble.diagram { border: 0; }
 
 @media print {
   .bar, .progress, .neighbours { display: none; }
