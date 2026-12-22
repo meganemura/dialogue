@@ -35,3 +35,14 @@ test('a sticker of the series folder wins its name and is copied', () => {
   const site = build(join(dir, '01.md'));
   assert.match(String(site.get('01.html')), /<img src="assets\/stickers\/ok.svg" alt=":ok:">/);
 });
+
+// A browser draws a shape whose fill it cannot read in black, with no error, so a broken value is caught here.
+test('every fill and stroke of the built-in stickers is a color', () => {
+  const dir = series({ '01.md': '**A**: hi' });
+  for (const [name, content] of build(join(dir, '01.md'))) {
+    if (!name.startsWith('assets/stickers/')) continue;
+    for (const [, value] of String(content).matchAll(/ (?:fill|stroke)="([^"]*)"/g)) {
+      assert.match(value, /^(none|#[0-9a-f]{3}|#[0-9a-f]{6})$/i, `${name}: ${value}`);
+    }
+  }
+});
