@@ -14,6 +14,21 @@ if (asked && /^[a-z][a-z0-9-]*$/.test(asked)) {
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// A group stays in view for a reader only when it leaves most of the screen to the talk below it.
+// This comes before Mermaid loads, which can take long; the observer measures a diagram again once drawn.
+const sizes = 'ResizeObserver' in window ? new ResizeObserver(fitKept) : null;
+const kept = document.querySelectorAll('.kept');
+
+function fitKept() {
+  body.style.setProperty('--bar-height', `${document.querySelector('.bar').offsetHeight}px`);
+  for (const group of kept) group.classList.toggle('stays', group.offsetHeight < innerHeight * 0.45);
+}
+
+if (sizes) {
+  kept.forEach((group) => sizes.observe(group));
+  addEventListener('resize', fitKept);
+}
+
 // Diagrams are drawn before anything is hidden, because Mermaid cannot measure a hidden element.
 const diagrams = document.querySelectorAll('pre.mermaid');
 if (diagrams.length) {
@@ -135,12 +150,12 @@ function present(on) {
     setCursor(Number.isFinite(from) && from > 0 ? from - 1 : 0, false);
   } else {
     if (pending) finishPending();
+    pinFor(-1);
     url.searchParams.delete('present');
     url.hash = '';
     history.replaceState(null, '', url);
     steps.forEach((step) => step.classList.remove('hidden', 'shown'));
     steps[cursor]?.scrollIntoView({ block: 'center' });
-    dispatchEvent(new Event('scroll'));
   }
 }
 
@@ -178,8 +193,9 @@ thread.addEventListener('click', (event) => {
 
 button?.addEventListener('click', () => present(!body.classList.contains('present')));
 
-// On a wide screen, a pinned group stays on the left while the talk goes on at the right, so nobody
-// scrolls back up to read it. `::: pin` makes a group of anything; code, diagrams, and tables in a row
+// While presenting on a wide screen, a pinned group stays on the left while the talk goes on at the right,
+// so nobody scrolls back up to read it. A reader gets the same from deck.css, which keeps the group at the
+// top of the talk: a reader's eye is on the lines, and a panel that comes and goes would move them sideways. `::: pin` makes a group of anything; code, diagrams, and tables in a row
 // make one by themselves unless the page says data-pin="manual". The next group replaces it; a scene
 // or a `::: unpin` clears it.
 const pin = document.createElement('aside');
@@ -256,7 +272,7 @@ const MOVE = { duration: 800, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
 
 function where() {
   const seen = new Map();
-  for (const node of thread.children) {
+  for (const node of steps) {
     const rect = node.getBoundingClientRect();
     if (rect.height && rect.bottom > -innerHeight && rect.top < innerHeight * 2) seen.set(node, rect);
   }
@@ -310,19 +326,6 @@ function copyOf(step) {
   copy.querySelectorAll('.reactions').forEach((r) => r.remove());
   return copy;
 }
-
-// While reading, what counts as passed is what has scrolled above the middle of the screen.
-let reading = 0;
-addEventListener('scroll', () => {
-  if (body.classList.contains('present') || reading) return;
-  reading = requestAnimationFrame(() => {
-    reading = 0;
-    const middle = innerHeight * 0.5;
-    let last = -1;
-    steps.forEach((step, k) => { if (step.getBoundingClientRect().top < middle) last = k; });
-    pinFor(last);
-  });
-}, { passive: true });
 
 // A link that a presenter shared opens on a phone as the page to read.
 if (new URLSearchParams(location.search).has('present') && !phone.matches) present(true);

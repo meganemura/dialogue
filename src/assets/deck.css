@@ -415,7 +415,31 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .theme-green .nav { background: var(--left); }
 .theme-green .bubble.diagram { border: 0; }
 
-/* The pinned panel: only on a screen wide enough for the pinned group and the talk side by side. */
+/* Reading: a pinned group stays under the bar while the talk about it passes below, and nothing moves
+   sideways. deck.js marks the groups that are small enough. The ground hides the lines that pass behind,
+   and the fade below it keeps a line from being cut in the middle. A phone has no room for this. */
+@media (min-width: 700px) {
+  /* The space is the same whether the group stays or not, so the script's measure cannot change it. */
+  .deck:not(.present) .kept { display: flow-root; padding-top: 8px; }
+  .deck:not(.present) .kept.stays {
+    position: sticky;
+    top: var(--bar-height, 60px);
+    z-index: 2;
+    background: var(--bg);
+    /* A bubble's tail and a reaction reach past the thread's edge. */
+    box-shadow: -12px 0 var(--bg), 12px 0 var(--bg);
+  }
+  .deck:not(.present) .kept.stays::after {
+    content: "";
+    position: absolute;
+    inset: 100% -12px auto;
+    height: 14px;
+    background: linear-gradient(var(--bg), transparent);
+    pointer-events: none;
+  }
+}
+
+/* Presenting: the pinned panel, only on a screen wide enough for the pinned group and the talk side by side. */
 .pin { display: none; }
 @media (min-width: 1000px) {
   .pinning .pin {

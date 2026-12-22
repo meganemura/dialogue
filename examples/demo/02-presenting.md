@@ -16,7 +16,7 @@ A new speaker types first, like in a chat.
 
 ## Keeping something in view
 
-**Ren**: On a wide screen, code stays on the left while we talk.
+**Ren**: Code stays in view while we talk about it.
 
 ```ts
 export function greet(name: string): string {
@@ -34,9 +34,9 @@ export function greet(name: string): string {
 
 ::: pin
 ::: summary The plan
-- Read the code on the left.
-- Talk on the right.
-- `::: unpin` clears the panel.
+- Readers see it at the top of the talk.
+- An audience sees it on the left.
+- `::: unpin` lets it go.
 :::
 :::
 
@@ -47,4 +47,4 @@ export function greet(name: string): string {
 ::: unpin
 :::
 
-**Mio**: And now the panel is gone.
+**Mio**: And now it is gone.

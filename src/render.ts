@@ -49,7 +49,8 @@ export function renderDeck(page: DeckPage): string {
     reactions.set(step.target, [...(reactions.get(step.target) ?? []), badge]);
   });
   const steps = deck.steps.filter((s) => s.kind !== 'reaction');
-  const body = deck.steps.map((step, k) => step.kind === 'reaction' ? '' : renderStep(step, page, k, endsTurn(step, steps[steps.indexOf(step) + 1]), reactions.get(k) ?? [])).filter(Boolean).join('\n');
+  const html = deck.steps.map((step, k) => step.kind === 'reaction' ? '' : renderStep(step, page, k, endsTurn(step, steps[steps.indexOf(step) + 1]), reactions.get(k) ?? []));
+  const body = holdInView(deck.steps, html, (deck.meta.pin ?? page.pin) !== 'manual');
   const neighbours = [
     page.prev ? `<a class="nav prev" href="${escapeHtml(page.prev.href)}"><small>${escapeHtml(words.prev)}</small>${escapeHtml(page.prev.title)}</a>` : '',
     page.next ? `<a class="nav next" href="${escapeHtml(page.next.href)}"><small>${escapeHtml(words.next)}</small>${escapeHtml(page.next.title)}</a>` : '',
@@ -80,6 +81,38 @@ ${neighbours ? `<nav class="neighbours">${neighbours}</nav>` : ''}
 </body>
 </html>
 `;
+}
+
+// A pinned group and the talk about it share one element, so the style alone can keep the group in view
+// exactly as long as that talk goes on: a sticky element never leaves its parent. The talk ends at the
+// next group, a scene, a big slide, a summary, or a `::: unpin`.
+function holdInView(steps: Step[], html: string[], auto: boolean): string {
+  const out: string[] = [];
+  let group: string[] = [];
+  let talk: string[] = [];
+  let key = 0;
+  const close = () => {
+    if (talk.length) out.push('<div class="held">', '<div class="kept">', ...group, '</div>', ...talk, '</div>');
+    else out.push(...group);
+    group = [];
+    talk = [];
+    key = 0;
+  };
+  // Wide lines in a row make one group, under a key that no `::: pin` has.
+  const WIDE = -1;
+  steps.forEach((step, k) => {
+    if (step.kind === 'reaction') return;
+    const own = step.pin ?? (auto && step.kind === 'bubble' && bubbleShape(step.block) ? WIDE : 0);
+    const ends = step.unpin || step.kind === 'scene' || (!own && (step.kind === 'big' || step.kind === 'summary'));
+    if (ends || (own && (own !== key || talk.length))) close();
+    if (own) {
+      group.push(html[k]);
+      key = own;
+    } else if (key) talk.push(html[k]);
+    else out.push(html[k]);
+  });
+  close();
+  return out.join('\n');
 }
 
 // The last line of a turn carries the bubble's tail.

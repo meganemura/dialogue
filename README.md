@@ -50,7 +50,7 @@ in the middle of the screen.
 | `**Name**: 😮` | One to three emoji alone are drawn big, with no bubble. |
 | ```` ```ruby ```` | A code block. Ruby, RBS, shell (`sh`), JSON, JavaScript, TypeScript, and Lean are colored when the page is built. |
 | ```` ```mermaid ```` | A diagram, drawn by Mermaid in the browser. |
-| `::: pin` ... `:::` | Keeps what it wraps beside the talk on a wide screen: code, a table, a summary, an image, lines of dialogue, anything. |
+| `::: pin` ... `:::` | Keeps what it wraps in view while the talk about it goes on: code, a table, a summary, an image, lines of dialogue, anything. |
 | `::: unpin` `:::` | Clears what is pinned. |
 
 Built-in stickers: `ok`, `nod`, `question`, `wow`, `thanks`, `think`.
@@ -59,11 +59,12 @@ Put `stickers/<name>.png` (or `.svg`, `.gif`, `.webp`) in the folder to add your
 
 ## Pin
 
-On a screen 1000 px wide or wider, a pinned group stays on the left while the talk goes on at the right, so nobody scrolls back to read it.
+A pinned group stays in view while the talk about it goes on, so nobody scrolls back to read it.
+For a reader, it stops at the top of the thread and the lines pass below it, on a screen 700 px wide or wider. A group taller than 45% of the screen scrolls away as usual.
+For a presenter, on a screen 1000 px wide or wider, it moves to the left while the talk goes on at the right, and the original in the thread shrinks to a glimpse.
 Code, diagrams, and tables pin by themselves: lines of them in a row make one group.
 Wrap anything else in `::: pin` to pin it, or wrap several blocks to pin them together.
-The next group replaces the one on the left, and a scene or `::: unpin` clears it.
-In the thread, the pinned original shrinks to a glimpse.
+The next group replaces it, and a scene or `::: unpin` lets it go. For a reader, a big slide or a summary does too.
 On a narrow screen, and without the script, everything stays in the thread.
 `"pin": "manual"` in `dialogue.json`, or `pin: manual` in an article's front matter, keeps code, diagrams, and tables from pinning by themselves.
 
