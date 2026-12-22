@@ -57,6 +57,10 @@ Built-in stickers: `ok`, `nod`, `question`, `wow`, `thanks`, `think`.
 They are six poses of one character, a ruby with arms and legs in the style of old American cartoons, drawn for dialogue.
 Put `stickers/<name>.png` (or `.svg`, `.gif`, `.webp`) in the folder to add your own, or to replace a built-in one.
 
+Two people with the same stickers read as one person, so an actor can have a set of their own: a folder `stickers/<set>/`, named by `stickers` in the [cast](#cast).
+A set called `foreman` is built in: the same six poses of a hand-drawn foreman with a moustache and a ruby on the helmet.
+A sticker the set does not have comes from the shared ones.
+
 ## Pin
 
 A pinned group stays in view while the talk about it goes on, so nobody scrolls back to read it.
@@ -79,7 +83,7 @@ To choose, put `dialogue.json` in the folder:
   "lang": "en",
   "cast": {
     "Mio": { "side": "right" },
-    "Ren": { "side": "left", "color": "#5856d6", "avatar": "R" }
+    "Ren": { "side": "left", "color": "#5856d6", "avatar": "R", "stickers": "foreman" }
   }
 }
 ```
@@ -87,6 +91,7 @@ To choose, put `dialogue.json` in the folder:
 `"theme": "green"` draws the green theme: a soft blue room, white bubbles for others and green bubbles for the right side, and faces at the top of each turn. The default is `"blue"`. An article can choose its own with `theme:` in its front matter, and `?theme=green` on a page tries a theme without a rebuild.
 
 `avatar` is a letter or an emoji, and `image` is a path to a picture.
+`stickers` is the name of the actor's own sticker set.
 `episodes` lists the articles in order; without it, every `.md` file but `README.md` is an episode, in name order, and a file with no dialogue is left out.
 The opening paragraphs of `README.md` introduce the series on its list of threads.
 

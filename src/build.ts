@@ -39,19 +39,20 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
     if (name === 'stickers') continue;
     site.set(`assets/${name}`, readFileSync(join(ASSETS, name)));
   }
-  const stickers = new Map<string, string>();
-  for (const [folder, prefix] of [[join(ASSETS, 'stickers'), 'assets/stickers'], [join(dir, 'stickers'), 'stickers']] as const) {
-    if (!existsSync(folder)) continue;
-    for (const name of readdirSync(folder).sort()) {
-      if (!IMAGE.test(name)) continue;
-      site.set(`${prefix}/${name}`, readFileSync(join(folder, name)));
-      stickers.set(basename(name, extname(name)), `${prefix}/${name}`);
-    }
+  const shared = readStickers(site, dir, '');
+  const own = new Map<string, Map<string, string>>();
+  for (const [actor, { stickers: set }] of Object.entries(config.cast ?? {})) {
+    if (!set) continue;
+    const found = readStickers(site, dir, set);
+    // Without this, a misspelled set would draw the shared stickers and nobody would notice.
+    if (!found.size) throw new Error(`${CONFIG}: ${actor} uses the sticker set "${set}", but there is no stickers/${set}/`);
+    own.set(actor, found);
   }
+  const stickerOf = (name: string, speaker: string) => own.get(speaker)?.get(name) ?? shared.get(name);
 
   const files = single ? [basename(input)] : episodeFiles(dir, config);
   const decks = files.map((file) => {
-    const deck = parseDeck(readFileSync(join(dir, file), 'utf8'), (s) => stickers.has(s));
+    const deck = parseDeck(readFileSync(join(dir, file), 'utf8'), (name, speaker) => stickerOf(name, speaker) !== undefined);
     return { file, deck, cast: castOf(deck.speakers, config.cast) };
   }).filter((e) => single || e.deck.speakers.length > 0);
 
@@ -70,7 +71,7 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
       theme: config.theme ?? 'blue',
       pin: config.pin,
       assets: 'assets',
-      stickers,
+      stickerOf,
       index: hasIndex ? { href: 'index.html', title: seriesTitle } : undefined,
       prev: hasIndex ? link(decks[k - 1]) : undefined,
       next: hasIndex ? link(decks[k + 1]) : undefined,
@@ -86,6 +87,22 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
     for (const file of imageFiles(dir, options.exclude)) site.set(file.split(sep).join('/'), readFileSync(join(dir, file)));
   }
   return site;
+}
+
+// The stickers of one set ('' is the set everyone shares) by name, copied into the site.
+// The series folder is read last, so its image wins over a built-in one of the same name.
+function readStickers(site: Site, dir: string, set: string): Map<string, string> {
+  const stickers = new Map<string, string>();
+  const sub = set ? `stickers/${set}` : 'stickers';
+  for (const [folder, prefix] of [[join(ASSETS, sub), `assets/${sub}`], [join(dir, sub), sub]] as const) {
+    if (!existsSync(folder)) continue;
+    for (const name of readdirSync(folder).sort()) {
+      if (!IMAGE.test(name)) continue;
+      site.set(`${prefix}/${name}`, readFileSync(join(folder, name)));
+      stickers.set(basename(name, extname(name)), `${prefix}/${name}`);
+    }
+  }
+  return stickers;
 }
 
 function episodeFiles(dir: string, config: Config): string[] {

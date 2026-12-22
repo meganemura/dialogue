@@ -28,7 +28,8 @@ export type DeckPage = {
   // "manual" keeps code, diagrams, and tables in the thread unless a `::: pin` wraps them.
   pin?: string;
   assets: string;
-  stickers: Map<string, string>;
+  // The path of a sticker, from the set of the actor who sends it.
+  stickerOf: (name: string, speaker: string) => string | undefined;
   index?: PageLink;
   prev?: PageLink;
   next?: PageLink;
@@ -145,7 +146,7 @@ function renderStep(step: Step, page: DeckPage, n: number, last: boolean, reacti
       const content = step.kind === 'bubble'
         ? renderBlock(step.block, rewrite)
         : step.kind === 'sticker'
-          ? `<img src="${escapeHtml(page.stickers.get(step.sticker)!)}" alt=":${escapeHtml(step.sticker)}:">`
+          ? `<img src="${escapeHtml(page.stickerOf(step.sticker, step.speaker)!)}" alt=":${escapeHtml(step.sticker)}:">`
           : `<span>${escapeHtml(step.text)}</span>`;
       const name = step.first ? `<span class="name">${escapeHtml(actor.name)}</span>` : '';
       const face = step.first ? avatar(actor) : '<span class="avatar spacer"></span>';

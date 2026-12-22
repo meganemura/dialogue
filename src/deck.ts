@@ -5,7 +5,8 @@ import { type Block, parseBlocks, plainText } from './markdown.ts';
 
 export type Side = 'left' | 'right';
 
-export type Actor = { name: string; side: Side; avatar: string; color?: string; image?: string };
+// `stickers` names the actor's own sticker set, a folder of that name under a `stickers/` folder.
+export type Actor = { name: string; side: Side; avatar: string; color?: string; image?: string; stickers?: string };
 
 // One step of the deck: a presenter reveals the steps one at a time.
 // Every step may sit in a pin group (`pin`, one number per `::: pin`): on a wide screen the group stays
@@ -36,7 +37,7 @@ const STICKER = /^:([a-z0-9][a-z0-9_-]*):$/;
 const REACTION = /^\+\s*(\S.*)$/;
 const EMOJI_ONLY = /^(?:\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*\s*){1,3}$/u;
 
-export function parseDeck(source: string, isSticker: (name: string) => boolean = () => false): Deck {
+export function parseDeck(source: string, isSticker: (name: string, speaker: string) => boolean = () => false): Deck {
   const { meta, body } = splitFrontMatter(source);
   const blocks = parseBlocks(body);
   const steps: Step[] = [];
@@ -65,7 +66,7 @@ export function parseDeck(source: string, isSticker: (name: string) => boolean =
       return;
     }
     const sticker = text ? STICKER.exec(text)?.[1] : undefined;
-    if (sticker && isSticker(sticker)) push({ kind: 'sticker', speaker: who, sticker, first });
+    if (sticker && isSticker(sticker, who)) push({ kind: 'sticker', speaker: who, sticker, first });
     else if (text && EMOJI_ONLY.test(text)) push({ kind: 'emoji', speaker: who, text, first });
     else push({ kind: 'bubble', speaker: who, block, first });
   };
@@ -172,7 +173,7 @@ export function castOf(speakers: string[], configured: Record<string, Partial<Ac
       side = rightTaken ? 'left' : 'right';
       rightTaken = true;
     }
-    cast.set(name, { name, side, avatar: c.avatar ?? [...name][0], color: c.color, image: c.image });
+    cast.set(name, { name, side, avatar: c.avatar ?? [...name][0], color: c.color, image: c.image, stickers: c.stickers });
   }
   return cast;
 }

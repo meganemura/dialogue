@@ -3,6 +3,6 @@
   "lang": "en",
   "cast": {
     "Mio": { "side": "right" },
-    "Ren": { "side": "left", "color": "#5856d6" }
+    "Ren": { "side": "left", "color": "#5856d6", "stickers": "foreman" }
   }
 }
