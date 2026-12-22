@@ -283,12 +283,15 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   text-align: center;
   padding: 10vh 6vw;
   scroll-snap-align: center;
+  container-type: inline-size;
 }
-.big > div { font-size: clamp(32px, 6.5vw, 80px); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+/* The size follows the slide as well as the screen, since a thread is narrower than a wide screen:
+   nine Japanese characters stay on one line in either. */
+.big > div { font-size: clamp(32px, min(6.5vw, 10.5cqi), 80px); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
 .big p { margin: 0.2em 0; }
 .big h1, .big h2, .big h3 { margin: 0.1em 0; font-size: 1em; }
 .big code { font-size: 0.9em; }
-.big.tone-quiet > div { font-weight: 500; font-size: clamp(24px, 4.5vw, 56px); }
+.big.tone-quiet > div { font-weight: 500; font-size: clamp(24px, min(4.5vw, 7.5cqi), 56px); }
 .big.tone-accent > div { color: var(--accent); }
 .big.tone-dark { background: #000; color: #fff; }
 
