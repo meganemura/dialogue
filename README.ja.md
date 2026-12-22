@@ -121,3 +121,7 @@ node bin/dialogue.js build examples/demo --out _site
 
 いまの位置は URL に残るので、読み込み直しても同じところから始まります。
 PageDown と PageUp を送るプレゼン用リモコンも使えます。
+
+## ライセンス
+
+[MIT](LICENSE)

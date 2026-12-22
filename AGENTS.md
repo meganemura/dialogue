@@ -19,7 +19,7 @@ The input is the Markdown people already write for dialogue articles (`**Name**:
 
 ## Visibility
 
-This repository is private today and intended for public release.
+This repository is public.
 Write all committed text in English: code, comments, docs, commit messages.
 `README.ja.md` is the one Japanese file. It follows `README.md` in the same commit, in natural Japanese, one sentence per line, with no em dash.
 Do not reference private tools, private repositories, or internal working documents in committed content. Examples use invented people and talks.

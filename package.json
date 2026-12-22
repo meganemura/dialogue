@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Turn a Markdown conversation into chat-style pages you can read on the web and present on stage",
+  "license": "MIT",
   "type": "module",
   "bin": { "dialogue": "bin/dialogue.js" },
   "engines": { "node": ">=22.18" },
