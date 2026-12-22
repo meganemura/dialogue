@@ -121,6 +121,9 @@ function follow(step) {
   scrollTo({ top: Math.max(0, target), behavior: reduced ? 'auto' : 'smooth' });
 }
 
+// A phone, held either way, only reads. The same query hides the button in deck.css.
+const phone = matchMedia('(hover: none) and (max-width: 600px), (hover: none) and (max-height: 500px)');
+
 function present(on) {
   body.classList.toggle('present', on);
   button.textContent = on ? button.dataset.read : button.dataset.present;
@@ -148,7 +151,7 @@ addEventListener('keydown', (event) => {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
   const presenting = body.classList.contains('present');
-  if (event.key === 'p') { present(!presenting); event.preventDefault(); return; }
+  if (event.key === 'p' && (presenting || !phone.matches)) { present(!presenting); event.preventDefault(); return; }
   if (!presenting) return;
   if (event.key === 'Escape') { present(false); return; }
   if (event.key === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); return; }
@@ -321,5 +324,6 @@ addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-if (new URLSearchParams(location.search).has('present')) present(true);
+// A link that a presenter shared opens on a phone as the page to read.
+if (new URLSearchParams(location.search).has('present') && !phone.matches) present(true);
 else startReading();

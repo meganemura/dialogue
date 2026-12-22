@@ -79,6 +79,16 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   padding: 6px 4px;
   white-space: nowrap;
 }
+/* A phone is for reading: nobody presents from one, and its one tap target there is the whole page.
+   The query is the one deck.js asks before it presents. */
+@media (hover: none) and (max-width: 600px), (hover: none) and (max-height: 500px) { .bar .mode { display: none; } }
+/* With no button at the right, the word beside the arrow would push the title off the center, so the
+   arrow stands alone, large enough to tap. The link keeps its name for a screen reader. */
+@media (hover: none) and (max-width: 600px) {
+  .bar .back { font-size: 30px; line-height: 1; padding: 7px 20px 7px 0; justify-self: start; }
+  .bar .back span { display: none; }
+  .bar h1 { max-width: 72vw; }
+}
 
 .progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 11; pointer-events: none; display: none; }
 .progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }

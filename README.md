@@ -108,6 +108,7 @@ On a page, press `p` (or open it with `?present`) to present.
 
 The step number is kept in the URL, so a reload opens on the same step.
 A presentation clicker that sends PageDown and PageUp works.
+A phone only reads: it shows no button to present, and `?present` opens the page for reading.
 
 ## License
 

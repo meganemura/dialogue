@@ -121,6 +121,8 @@ node bin/dialogue.js build examples/demo --out _site
 
 いまの位置は URL に残るので、読み込み直しても同じところから始まります。
 PageDown と PageUp を送るプレゼン用リモコンも使えます。
+スマートフォンは読む専用です。
+発表のボタンは出ず、`?present` を付けて開いても読むページになります。
 
 ## ライセンス
 
