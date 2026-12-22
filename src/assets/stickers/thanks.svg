@@ -1,8 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="thanks">
-<g stroke="#2b2b2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M80 22c34 0 56 22 56 54s-20 60-56 60-56-26-56-60 22-54 56-54z" fill="#ffc2d1"/>
-<path d="M50 76q10-9 20 0M90 76q10-9 20 0" fill="none"/>
-<path d="M62 94q18 22 36 0z" fill="#ff6b7a"/>
+<g transform="translate(0 6)">
+<path d="M108 134c14 4 28-2 30-14 1-9-7-14-14-10-8 4-10 12-18 12z" fill="#80594a" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 98c20 0 31 13 31 30 0 15-10 22-31 22s-31-7-31-22c0-17 11-30 31-30z" fill="#d2a679" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="80" cy="131" rx="18" ry="15" fill="#fff4e2"/>
+<path d="M58 150q0-9 9-9t9 9zM84 150q0-9 9-9t9 9z" fill="#80594a" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 6)">
+<circle cx="42" cy="40" r="13.5" fill="#80594a" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="118" cy="40" r="13.5" fill="#80594a" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="41.5" r="6" fill="#f2c3a2"/>
+<circle cx="117" cy="41.5" r="6" fill="#f2c3a2"/>
+<path d="M80 30c31 0 52 17 54 43 1.5 21-20 33-54 33s-55.5-12-54-33c2-26 23-43 54-43z" fill="#d2a679" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 60c7-9 20-12 30-7 11 6 17 17 15 26-3 14-20 21-45 21s-42-7-45-21c-2-9 4-20 15-26 10-5 23-2 30 7z" fill="#fff4e2"/>
+<path d="M46 72c1-9 9-13 17-11 7 2 10 8 8 14-2 8-10 11-17 9-5-1-9-6-8-12zM114 72c-1-9-9-13-17-11-7 2-10 8-8 14 2 8 10 11 17 9 5-1 9-6 8-12z" fill="#b98768" opacity="0.55"/>
+<path d="M52.5 76q7.5-9 15 0M92.5 76q7.5-9 15 0" fill="none" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="80" cy="81.5" rx="5" ry="3.6" fill="#5a4038"/>
+<path d="M72.5 87q3.8 4.6 7.5 0q3.7 4.6 7.5 0" fill="none" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="42" cy="88" rx="7.5" ry="4.8" fill="#ff9d98" opacity="0.8"/>
+<ellipse cx="118" cy="88" rx="7.5" ry="4.8" fill="#ff9d98" opacity="0.8"/>
+<path d="M80 32c-3-6-3-10-1-14M79 20c-9 3-17 0-20-8 9-5 18-2 20 8zM79 20c3-9 11-13 20-10-1 9-10 14-20 10z" fill="#86c65d" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<circle cx="46" cy="94" r="8" fill="#ff9aa2" opacity=".7"/><circle cx="114" cy="94" r="8" fill="#ff9aa2" opacity=".7"/><path d="M128 20c-8-10-24-2-16 12l16 16 16-16c8-14-8-22-16-12z" fill="#ff375f" stroke="#2b2b2b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M80 111q10 0 10 11t-10 11-10-11 10-11z" fill="#80594a" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 112v20" fill="none" stroke="#5a4038" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="18.0" cy="22.0" r="5.44" fill="#ffb3c6"/>
+<circle cx="25.6" cy="27.5" r="5.44" fill="#ffb3c6"/>
+<circle cx="22.7" cy="36.5" r="5.44" fill="#ffb3c6"/>
+<circle cx="13.3" cy="36.5" r="5.44" fill="#ffb3c6"/>
+<circle cx="10.4" cy="27.5" r="5.44" fill="#ffb3c6"/>
+<circle cx="18" cy="30" r="4" fill="#ffe27a"/>
+<circle cx="145.0" cy="21.0" r="4.760000000000001" fill="#ffb3c6"/>
+<circle cx="151.7" cy="25.8" r="4.760000000000001" fill="#ffb3c6"/>
+<circle cx="149.1" cy="33.7" r="4.760000000000001" fill="#ffb3c6"/>
+<circle cx="140.9" cy="33.7" r="4.760000000000001" fill="#ffb3c6"/>
+<circle cx="138.3" cy="25.8" r="4.760000000000001" fill="#ffb3c6"/>
+<circle cx="145" cy="28" r="3.5" fill="#ffe27a"/>
+<circle cx="143.0" cy="55.0" r="3.4000000000000004" fill="#ffb3c6"/>
+<circle cx="147.8" cy="58.5" r="3.4000000000000004" fill="#ffb3c6"/>
+<circle cx="145.9" cy="64.0" r="3.4000000000000004" fill="#ffb3c6"/>
+<circle cx="140.1" cy="64.0" r="3.4000000000000004" fill="#ffb3c6"/>
+<circle cx="138.2" cy="58.5" r="3.4000000000000004" fill="#ffb3c6"/>
+<circle cx="143" cy="60" r="2.5" fill="#ffe27a"/>
 </svg>

@@ -53,6 +53,7 @@ in the middle of the screen.
 | `::: unpin` `:::` | Clears what is pinned. |
 
 Built-in stickers: `ok`, `nod`, `question`, `wow`, `thanks`, `think`.
+They are six poses of one tanuki, drawn for dialogue.
 Put `stickers/<name>.png` (or `.svg`, `.gif`, `.webp`) in the folder to add your own, or to replace a built-in one.
 
 ## Pin
