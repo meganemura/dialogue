@@ -11,6 +11,7 @@ The input is the Markdown people already write for dialogue articles (`**Name**:
 ## Layout
 
 - `src/markdown.ts` parses the Markdown subset into blocks and renders them. It escapes every character of the source: no raw HTML passes through.
+- `src/highlight.ts` colors a line of code by a short list of patterns per language. `src/escape.ts` escapes text for HTML.
 - `src/deck.ts` reads one article into steps: scenes, narration, bubbles, stickers, reactions, summaries, big emoji, and big slides. It knows blocks, not HTML or files.
 - `src/render.ts` writes the HTML of a thread and of the list of threads.
 - `src/build.ts` reads a folder (or one file) and returns the site's files in memory. `src/cli.ts` writes them or serves them.

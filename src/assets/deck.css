@@ -183,6 +183,13 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
    in a hall cannot scroll sideways. Wrapped lines indent a little so they read as one line. */
 .bubble.code pre { margin: 0; padding: 12px 14px; font-size: 0.8em; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .bubble.code .ln { display: block; padding-left: 2ch; text-indent: -2ch; }
+/* The code stands on a dark ground in every theme, so its colors are set once. */
+.hl-comment { color: #9aa3ad; }
+.hl-string { color: #a8e0a0; }
+.hl-keyword { color: #ff8f87; }
+.hl-type { color: #f5c97a; }
+.hl-name { color: #d7b3ff; }
+.hl-key, .hl-number { color: #86c8ff; }
 .bubble.code pre[data-lang]::before { content: attr(data-lang); display: block; font-size: 0.8em; color: #8e8e93; margin-bottom: 6px; }
 
 .bubble.diagram { background: #ffffff !important; color: #111 !important; border: 0.5px solid var(--line); padding: 10px; }

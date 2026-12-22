@@ -2,7 +2,8 @@
 // It writes strings only; the files and the browser script are the CLI's and the assets' business.
 
 import { type Actor, type Deck, type Step, castOf } from './deck.ts';
-import { escapeHtml, type LinkRewrite, plainText, renderBlock, renderBlocks, renderInline } from './markdown.ts';
+import { escapeHtml } from './escape.ts';
+import { type LinkRewrite, plainText, renderBlock, renderBlocks, renderInline } from './markdown.ts';
 
 export type Words = {
   present: string; read: string; summary: string; back: string; next: string; prev: string; threads: string; typing: string;

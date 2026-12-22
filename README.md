@@ -48,6 +48,7 @@ in the middle of the screen.
 | `**Name**: :ok:` | A sticker, when `ok` is a built-in sticker or an image in the folder's `stickers/`. |
 | `**Name**: +👍` | A reaction pinned to the corner of the bubble before it, as a tapback. While presenting it pops in as its own step. |
 | `**Name**: 😮` | One to three emoji alone are drawn big, with no bubble. |
+| ```` ```ruby ```` | A code block. Ruby, RBS, shell (`sh`), JSON, JavaScript, TypeScript, and Lean are colored when the page is built. |
 | ```` ```mermaid ```` | A diagram, drawn by Mermaid in the browser. |
 | `::: pin` ... `:::` | Keeps what it wraps beside the talk on a wide screen: code, a table, a summary, an image, lines of dialogue, anything. |
 | `::: unpin` `:::` | Clears what is pinned. |

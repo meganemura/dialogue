@@ -2,6 +2,9 @@
 // It keeps each paragraph's source text, because the deck reads "**Name**:" from it before rendering.
 // No raw HTML passes through: every character of the source is escaped.
 
+import { escapeHtml } from './escape.ts';
+import { highlight } from './highlight.ts';
+
 export type Block =
   | { kind: 'paragraph'; text: string }
   | { kind: 'heading'; level: number; text: string }
@@ -157,10 +160,6 @@ function alignOf(cell: string): Align {
   return left && right ? 'center' : right ? 'right' : left ? 'left' : '';
 }
 
-export function escapeHtml(text: string): string {
-  return text.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
-}
-
 export type LinkRewrite = (href: string) => string;
 
 // Inline Markdown: code spans, emphasis, links, images. A line break inside a paragraph stays a
@@ -245,7 +244,7 @@ export function renderBlock(block: Block, rewrite?: LinkRewrite): string {
     case 'code':
       if (block.lang === 'mermaid') return `<pre class="mermaid">${escapeHtml(block.text)}</pre>`;
       // One span per line, so a wrapped line can hang under its own start.
-      return `<pre class="code"${block.lang ? ` data-lang="${escapeHtml(block.lang)}"` : ''}><code>${block.text.split('\n').map((line) => `<span class="ln">${escapeHtml(line) || ' '}</span>`).join('')}</code></pre>`;
+      return `<pre class="code"${block.lang ? ` data-lang="${escapeHtml(block.lang)}"` : ''}><code>${block.text.split('\n').map((line) => `<span class="ln">${highlight(line, block.lang) || ' '}</span>`).join('')}</code></pre>`;
     case 'quote':
       return `<blockquote>${renderBlocks(block.blocks, rewrite)}</blockquote>`;
     case 'list': {
