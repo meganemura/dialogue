@@ -129,8 +129,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .line.left .say { align-items: flex-start; }
 .say:has(.wide) { max-width: 92%; width: 92%; }
 
+/* A chat app leaves out the name of "me". Here the reader is not one of the speakers, so the right side has its name too. */
 .name { font-size: 11px; color: var(--muted); margin: 0 12px 2px; }
-.line.right .name { display: none; }
 
 .avatar {
   flex: none;
@@ -401,7 +401,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .theme-green .line.left.first .bubble:not(.wide)::before { left: -6px; clip-path: polygon(100% 0, 0 0, 100% 100%); }
 .theme-green .line.right.first .bubble:not(.wide)::before { right: -6px; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .theme-green .right .bubble { background: var(--right); color: var(--right-fg); }
-.theme-green .name { color: var(--muted); font-size: 12px; }
+.theme-green .name { color: var(--muted); }
+.theme-green:not(.present) .name { font-size: 12px; }
 .theme-green .line.first .name + .bubble, .theme-green .line.first .name + .stamp { margin-top: 2px; }
 .theme-green .scene {
   color: #fff;

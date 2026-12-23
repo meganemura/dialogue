@@ -75,6 +75,7 @@ On a narrow screen, and without the script, everything stays in the thread.
 ## Cast
 
 The first speaker sits on the right, as "me" does in a chat app; everyone else sits on the left.
+Each turn opens with its speaker's name, on the right too: the reader is not one of the speakers.
 To choose, put `dialogue.json` in the folder:
 
 ```json
