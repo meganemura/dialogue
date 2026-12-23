@@ -258,18 +258,24 @@ export function renderBlock(block: Block, rewrite?: LinkRewrite): string {
       });
       return `<${tag}>${items.join('')}</${tag}>`;
     }
-    case 'table': {
-      const cell = (tag: string, text: string, k: number) =>
-        `<${tag}${block.align[k] ? ` style="text-align:${block.align[k]}"` : ''}>${renderInline(text, rewrite)}</${tag}>`;
-      const head = `<tr>${block.head.map((t, k) => cell('th', t, k)).join('')}</tr>`;
-      const rows = block.rows.map((r) => `<tr>${r.map((t, k) => cell('td', t, k)).join('')}</tr>`).join('');
-      return `<div class="table"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
-    }
+    case 'table':
+      return renderTable(block, rewrite);
     case 'rule':
       return '<hr>';
     case 'container':
       return `<div class="box box-${escapeHtml(block.name)}">${renderBlocks(block.blocks, rewrite)}</div>`;
   }
+}
+
+// With `stacks`, each cell also carries the name of its column, for a page that stacks the cells on a phone.
+export function renderTable(table: Extract<Block, { kind: 'table' }>, rewrite?: LinkRewrite, stacks = false): string {
+  const cell = (tag: string, text: string, k: number) => {
+    const name = stacks && tag === 'td' ? ` data-head="${escapeHtml(plainText(table.head[k] ?? ''))}"` : '';
+    return `<${tag}${name}${table.align[k] ? ` style="text-align:${table.align[k]}"` : ''}>${renderInline(text, rewrite)}</${tag}>`;
+  };
+  const head = `<tr>${table.head.map((t, k) => cell('th', t, k)).join('')}</tr>`;
+  const rows = table.rows.map((r) => `<tr>${r.map((t, k) => cell('td', t, k)).join('')}</tr>`).join('');
+  return `<div class="table${stacks ? ' stacks' : ''}"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
 // The text of inline Markdown without its marks, for previews and titles.

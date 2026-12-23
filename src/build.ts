@@ -4,9 +4,10 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArticle } from './article.ts';
 import { type Actor, castOf, parseDeck } from './deck.ts';
 import { parseBlocks, renderBlocks } from './markdown.ts';
-import { renderDeck, renderSeries, type SeriesEntry, splitTitle } from './render.ts';
+import { renderArticle, renderDeck, renderSeries, type SeriesEntry, splitTitle } from './render.ts';
 
 export type Config = {
   title?: string;
@@ -15,6 +16,8 @@ export type Config = {
   pin?: string;
   cast?: Record<string, Partial<Actor>>;
   episodes?: string[];
+  // Files of plain prose, listed below the threads.
+  articles?: string[];
 };
 
 export type Site = Map<string, string | Buffer>;
@@ -61,6 +64,8 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
   const readmePath = join(dir, 'README.md');
   const readme = hasIndex && existsSync(readmePath) ? parseDeck(readFileSync(readmePath, 'utf8')) : null;
   const seriesTitle = config.title ?? readme?.title ?? basename(dir);
+  const articles = hasIndex ? (config.articles ?? []) : [];
+  const pages = [...files, ...articles];
 
   decks.forEach((entry, k) => {
     const link = (e: typeof entry | undefined) => e && { href: htmlName(e.file), title: splitTitle(e.deck.title)[1] };
@@ -75,15 +80,27 @@ export function build(input: string, options: { exclude?: string } = {}): Site {
       index: hasIndex ? { href: 'index.html', title: seriesTitle } : undefined,
       prev: hasIndex ? link(decks[k - 1]) : undefined,
       next: hasIndex ? link(decks[k + 1]) : undefined,
-      rewrite: (href) => rewriteLink(href, files),
+      rewrite: (href) => rewriteLink(href, pages),
     }));
   });
 
+  const prose = articles.map((file) => ({ href: htmlName(file), article: parseArticle(readFileSync(join(dir, file), 'utf8')) }));
+  for (const { href, article } of prose) {
+    site.set(href, renderArticle({
+      article,
+      lang,
+      theme: config.theme ?? 'blue',
+      assets: 'assets',
+      index: { href: 'index.html', title: seriesTitle },
+      rewrite: (link) => rewriteLink(link, pages),
+    }));
+  }
+
   if (hasIndex) {
     // The README's opening narration introduces the series; its table of contents is the list itself.
-    const intro = readme ? introOf(readmePath, files) : '';
+    const intro = readme ? introOf(readmePath, pages) : '';
     const entries: SeriesEntry[] = decks.map((d) => ({ href: htmlName(d.file), deck: d.deck, cast: d.cast }));
-    site.set('index.html', renderSeries({ title: seriesTitle, lang, theme: config.theme ?? 'blue', assets: 'assets', intro, entries }));
+    site.set('index.html', renderSeries({ title: seriesTitle, lang, theme: config.theme ?? 'blue', assets: 'assets', intro, entries, articles: prose }));
     for (const file of imageFiles(dir, options.exclude)) site.set(file.split(sep).join('/'), readFileSync(join(dir, file)));
   }
   return site;
@@ -107,7 +124,7 @@ function readStickers(site: Site, dir: string, set: string): Map<string, string>
 
 function episodeFiles(dir: string, config: Config): string[] {
   if (config.episodes) return config.episodes;
-  return readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'README.md').sort();
+  return readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'README.md' && !config.articles?.includes(f)).sort();
 }
 
 function introOf(readmePath: string, files: string[]): string {

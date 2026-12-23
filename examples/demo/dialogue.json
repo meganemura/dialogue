@@ -1,6 +1,7 @@
 {
   "title": "dialogue demo",
   "lang": "en",
+  "articles": ["when-prose-is-better.md"],
   "cast": {
     "Mio": { "side": "right" },
     "Ren": { "side": "left", "color": "#5856d6", "stickers": "foreman" }

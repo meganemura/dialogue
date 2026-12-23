@@ -1,17 +1,18 @@
 // Turns decks into static HTML pages: one chat thread per deck, and a list of threads for a series.
 // It writes strings only; the files and the browser script are the CLI's and the assets' business.
 
+import { type Article, renderArticleBody } from './article.ts';
 import { type Actor, type Deck, type Step, castOf } from './deck.ts';
 import { escapeHtml } from './escape.ts';
 import { type LinkRewrite, plainText, renderBlock, renderBlocks, renderInline } from './markdown.ts';
 
 export type Words = {
-  present: string; read: string; summary: string; back: string; next: string; prev: string; threads: string; typing: string;
+  present: string; read: string; summary: string; back: string; next: string; prev: string; threads: string; typing: string; articles: string;
 };
 
 const WORDS: Record<string, Words> = {
-  en: { present: 'Present', read: 'Read', summary: 'Summary', back: 'Threads', next: 'Next', prev: 'Previous', threads: 'Threads', typing: 'typing' },
-  ja: { present: '発表する', read: '読む', summary: 'まとめ', back: 'スレッド', next: '次へ', prev: '前へ', threads: 'スレッド', typing: '入力中' },
+  en: { present: 'Present', read: 'Read', summary: 'Summary', back: 'Threads', next: 'Next', prev: 'Previous', threads: 'Threads', typing: 'typing', articles: 'Articles' },
+  ja: { present: '発表する', read: '読む', summary: 'まとめ', back: 'スレッド', next: '次へ', prev: '前へ', threads: 'スレッド', typing: '入力中', articles: '記事' },
 };
 
 export function wordsFor(lang: string): Words {
@@ -189,6 +190,39 @@ function castStyle(cast: Map<string, Actor>): string {
     .join('');
 }
 
+export type ArticlePage = {
+  article: Article;
+  lang: string;
+  theme: string;
+  assets: string;
+  index: PageLink;
+  rewrite?: LinkRewrite;
+};
+
+// An article is one column of prose. It needs no script: nothing in it is revealed or presented.
+export function renderArticle(page: ArticlePage): string {
+  const { article, assets, index } = page;
+  const words = wordsFor(page.lang);
+  return `<!doctype html>
+<html lang="${escapeHtml(page.lang)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${escapeHtml(article.title)}</title>
+${article.meta.description ? `<meta name="description" content="${escapeHtml(article.meta.description)}">` : ''}
+<link rel="stylesheet" href="${assets}/deck.css">
+</head>
+<body class="article${themeClass(article.meta.theme ?? page.theme)}">
+<header class="bar"><a class="back" href="${escapeHtml(index.href)}" aria-label="${escapeHtml(words.back)}">‹ <span>${escapeHtml(words.back)}</span></a><div class="who"><p>${escapeHtml(index.title)}</p></div><span class="mode"></span></header>
+<main>
+<h1>${escapeHtml(article.title)}</h1>
+${renderArticleBody(article, page.rewrite)}
+</main>
+</body>
+</html>
+`;
+}
+
 export type SeriesEntry = { href: string; deck: Deck; cast: Map<string, Actor> };
 
 export type SeriesPage = {
@@ -198,6 +232,7 @@ export type SeriesPage = {
   assets: string;
   intro: string;
   entries: SeriesEntry[];
+  articles?: { href: string; article: Article }[];
 };
 
 // The list of threads, the way a messages app lists conversations: faces, a title, and the opening line.
@@ -216,6 +251,11 @@ export function renderSeries(page: SeriesPage): string {
 <span class="count">${k + 1}</span>
 </a></li>`;
   }).join('\n');
+  // The articles stand below the threads under a name of their own: a row among the threads would look like a talk.
+  const articles = (page.articles ?? []).map(({ href, article }) => `<li><a href="${escapeHtml(href)}">
+<span class="faces"><span class="avatar" aria-hidden="true">📄</span></span>
+<span class="text"><strong>${escapeHtml(article.title)}</strong><span class="preview">${escapeHtml(article.meta.description ?? '')}</span></span>
+</a></li>`).join('\n');
   const cast = new Map<string, Actor>();
   for (const e of page.entries) for (const [k, v] of e.cast) cast.set(k, v);
   return `<!doctype html>
@@ -235,6 +275,7 @@ ${page.intro ? `<div class="series-intro">${page.intro}</div>` : ''}
 <ul class="threads">
 ${rows}
 </ul>
+${articles ? `<h3 class="series-articles">${escapeHtml(words.articles)}</h3>\n<ul class="threads articles">\n${articles}\n</ul>` : ''}
 </main>
 </body>
 </html>

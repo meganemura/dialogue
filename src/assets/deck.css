@@ -353,6 +353,50 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .threads .preview { color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .threads .count { color: var(--muted); font-size: 13px; align-self: start; padding-top: 4px; }
 
+/* The title of an article is a sentence more often than a talk's, so it may take a second line. */
+.articles strong { white-space: normal; }
+.series-articles { margin: 28px 16px 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+/* An article: one column of prose on a sheet of its own, since a theme's ground may be a color made for bubbles. */
+.article main {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 28px 24px calc(64px + env(safe-area-inset-bottom));
+  background: var(--card, var(--bg));
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.article .who p { margin: 0; padding: 7px 0; font-size: 12px; font-weight: 500; }
+.article h1 { margin: 0 0 24px; font-size: 1.6em; line-height: 1.35; }
+.article h2 { margin: 2.4em 0 0.8em; font-size: 1.25em; line-height: 1.4; }
+.article h3 { margin: 1.8em 0 0.6em; font-size: 1.05em; }
+/* The bar covers the top of the screen, where a link to a heading would put it. */
+.article :is(h2, h3) { scroll-margin-top: 72px; }
+.article p { margin: 0 0 1.1em; }
+.article :is(ul, ol) { margin: 0 0 1.2em; padding-left: 1.5em; }
+.article li + li { margin-top: 0.5em; }
+.article blockquote { margin: 0 0 1.2em; padding-left: 1em; border-left: 3px solid var(--line); color: var(--muted); }
+.article :not(pre) > code { font-size: 0.88em; padding: 0.1em 0.35em; border-radius: 5px; background: color-mix(in srgb, currentColor 9%, transparent); }
+.article pre { margin: 0 0 1.4em; padding: 14px 16px; border-radius: 12px; background: var(--code-bg); color: var(--code-fg); font-size: 0.82em; line-height: 1.6; white-space: pre-wrap; }
+.article .ln { display: block; padding-left: 2ch; text-indent: -2ch; }
+.article .table { margin: 0 0 1.6em; }
+.article table { border-collapse: collapse; width: 100%; font-size: 0.9em; line-height: 1.6; }
+.article :is(th, td) { padding: 8px 12px 8px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); text-align: left; vertical-align: top; }
+.article th { font-weight: 600; }
+.article img { max-width: 100%; }
+/* Three columns of sentences leave a phone a few characters a line, so there each row becomes a card. */
+@media (max-width: 600px) {
+  .article main { padding: 22px 18px calc(48px + env(safe-area-inset-bottom)); }
+  .article h1 { font-size: 1.4em; }
+  .article .stacks thead { display: none; }
+  .article .stacks :is(table, tbody, tr, td) { display: block; }
+  .article .stacks tr { padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+  .article .stacks td { padding: 0; border: 0; }
+  .article .stacks td:first-child { font-weight: 600; }
+  .article .stacks td + td { margin-top: 6px; }
+  .article .stacks td + td::before { content: attr(data-head); display: block; font-size: 0.82em; line-height: 1.4; color: var(--muted); }
+}
+
 /* The green theme: a soft blue room, white bubbles for others and green for me, a corner pointing up
    at the speaker, and faces at the top of a turn. Chosen with "theme": "green". */
 .theme-green {

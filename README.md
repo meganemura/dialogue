@@ -96,6 +96,20 @@ To choose, put `dialogue.json` in the folder:
 `episodes` lists the articles in order; without it, every `.md` file but `README.md` is an episode, in name order, and a file with no dialogue is left out.
 The opening paragraphs of `README.md` introduce the series on its list of threads.
 
+## Articles
+
+A comparison or a reference reads better as prose than as a talk.
+Name such a file under `articles` in `dialogue.json`, and it becomes one column of prose with the same Markdown:
+
+```json
+{ "articles": ["when-prose-is-better.md"] }
+```
+
+It is listed below the threads, with the `description` of its front matter, and threads and articles can link to each other by file name.
+The lines of a paragraph flow together, so the source can keep one sentence per line.
+On a phone, each row of a table with three columns or more becomes a card.
+An article has no Present button and no script, so a `mermaid` block in it stays text.
+
 ## Build and present
 
 dialogue needs Node 22.18 or later.
